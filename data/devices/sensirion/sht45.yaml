@@ -1,0 +1,37 @@
+id: sensirion/sht45
+vendor: Sensirion
+model: SHT45
+category: sensor
+status: controllable
+summary: >-
+  Digital relative humidity and temperature sensor. The official Python driver lists the SHT45 and demonstrates reading both quantities from a Linux I²C bus.
+interfaces:
+  - name: I²C sensor interface
+    transport: other
+    status: documented
+    confidence: high
+    spec: https://sensirion.com/products/catalog/SHT45
+projects:
+  - name: python-i2c-sht4x
+    kind: driver
+    license: BSD-3-Clause
+    official: true
+    url: https://github.com/Sensirion/python-i2c-sht4x
+install:
+  - project: python-i2c-sht4x
+    method: host-software
+    difficulty: medium
+    guide: https://github.com/Sensirion/python-i2c-sht4x/blob/185b3a59fa769aadb314e3d05472e9229e5881d1/examples/example_usage_linux_sht4x.py
+    notes: Select the I²C bus and address for the connected sensor before running the example.
+verification:
+  - method: manual
+    by: OpenDeviceDB contributors with Codex
+    date: 2026-12-07
+    notes: Manufacturer documentation and driver examples reviewed. No independent hardware test.
+provenance:
+  ai_assisted: true
+  sources:
+    - https://sensirion.com/products/catalog/SHT45
+    - https://github.com/Sensirion/python-i2c-sht4x/blob/185b3a59fa769aadb314e3d05472e9229e5881d1/README.md
+    - https://github.com/Sensirion/python-i2c-sht4x/blob/185b3a59fa769aadb314e3d05472e9229e5881d1/examples/example_usage_linux_sht4x.py
+updated: 2026-12-07

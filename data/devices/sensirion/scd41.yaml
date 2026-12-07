@@ -1,0 +1,37 @@
+id: sensirion/scd41
+vendor: Sensirion
+model: SCD41
+category: sensor
+status: controllable
+summary: >-
+  Photoacoustic carbon dioxide sensor. Sensirion provides Python examples for periodic measurements and a model-specific single-shot acquisition over I²C.
+interfaces:
+  - name: I²C sensor interface
+    transport: other
+    status: documented
+    confidence: high
+    spec: https://sensirion.com/products/catalog/SCD41
+projects:
+  - name: python-i2c-scd4x
+    kind: driver
+    license: BSD-3-Clause
+    official: true
+    url: https://github.com/Sensirion/python-i2c-scd4x
+install:
+  - project: python-i2c-scd4x
+    method: host-software
+    difficulty: medium
+    guide: https://github.com/Sensirion/python-i2c-scd4x/blob/f56016d60ff675112ddf47b973bcd1964a82193c/examples/example_scd41_single_shot_linux_scd4x.py
+    notes: Run the Linux example on a host with access to the I²C bus.
+verification:
+  - method: manual
+    by: OpenDeviceDB contributors with Codex
+    date: 2026-12-07
+    notes: Manufacturer documentation and driver examples reviewed. No independent hardware test.
+provenance:
+  ai_assisted: true
+  sources:
+    - https://sensirion.com/products/catalog/SCD41
+    - https://github.com/Sensirion/python-i2c-scd4x/blob/f56016d60ff675112ddf47b973bcd1964a82193c/README.md
+    - https://github.com/Sensirion/python-i2c-scd4x/blob/f56016d60ff675112ddf47b973bcd1964a82193c/examples/example_scd41_single_shot_linux_scd4x.py
+updated: 2026-12-07
