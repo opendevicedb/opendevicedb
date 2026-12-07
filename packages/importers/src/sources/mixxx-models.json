@@ -1,0 +1,446 @@
+{
+  "akai_lpd8": [
+    "Akai",
+    "LPD8"
+  ],
+  "akai_mpd24": [
+    "Akai",
+    "MPD24"
+  ],
+  "american_audio_radius_2000": [
+    "American Audio",
+    "Radius 2000"
+  ],
+  "american_audio_vms2": [
+    "American Audio",
+    "VMS2"
+  ],
+  "behringer_b_control_deejay_bcd2000": [
+    "Behringer",
+    "BCD2000"
+  ],
+  "behringer_b_control_deejay_bcd3000": [
+    "Behringer",
+    "BCD3000"
+  ],
+  "behringer_cmd_micro": [
+    "Behringer",
+    "CMD Micro"
+  ],
+  "behringer_cmd_mm_1": [
+    "Behringer",
+    "CMD MM-1"
+  ],
+  "behringer_cmd_studio_4a": [
+    "Behringer",
+    "CMD STUDIO 4a"
+  ],
+  "denon_dn_hs5500": [
+    "Denon",
+    "HS5500"
+  ],
+  "denon_dn_sc2000": [
+    "Denon",
+    "DN SC2000"
+  ],
+  "denon_mc3000": [
+    "Denon",
+    "MC3000"
+  ],
+  "denon_mc4000": [
+    "Denon",
+    "MC4000"
+  ],
+  "denon_mc6000mk2": [
+    "Denon",
+    "MC6000MK2"
+  ],
+  "denon_mc7000": [
+    "Denon",
+    "MC7000"
+  ],
+  "dj_tech_cdj_101": [
+    "DJ-Tech",
+    "CDJ-101"
+  ],
+  "dj_tech_djm_101": [
+    "DJ-Tech",
+    "DJM-101"
+  ],
+  "dj_tech_imix_reload": [
+    "DJ-Tech",
+    "i-Mix Reload"
+  ],
+  "dj_tech_kontrol_one": [
+    "DJ-Tech",
+    "Kontrol One"
+  ],
+  "dj_tech_mix_101": [
+    "DJ-Tech",
+    "MIX-101"
+  ],
+  "dj_tech_mixer_one": [
+    "DJ-Tech",
+    "Mixer One"
+  ],
+  "dj_techtools_midi_figher_classic": [
+    "DJ TechTools",
+    "MIDI Fighter"
+  ],
+  "dj_techtools_midi_fighter_spectra": [
+    "DJ TechTools",
+    "MIDI Fighter Spectra"
+  ],
+  "dj_techtools_midi_fighter_twister": [
+    "DJ TechTools",
+    "MIDI Fighter Twister"
+  ],
+  "eks_otus": [
+    "EKS",
+    "Otus"
+  ],
+  "electrix_tweaker": [
+    "Electrix",
+    "Tweaker"
+  ],
+  "evolution_x_session": [
+    "Evolution",
+    "X-Session"
+  ],
+  "faderfox_dj2": [
+    "FaderFox",
+    "DJ2"
+  ],
+  "gemini_cdmp_7000": [
+    "Gemini",
+    "CDMP-7000"
+  ],
+  "gemini_firstmix": [
+    "Gemini",
+    "FirstMix"
+  ],
+  "hercules_dj_console_4_mx": [
+    "Hercules",
+    "DJ Console 4-Mx"
+  ],
+  "hercules_dj_console_mac_edition": [
+    "Hercules",
+    "DJ Console Mac Edition"
+  ],
+  "hercules_dj_console_mk1": [
+    "Hercules",
+    "DJ Console MK1"
+  ],
+  "hercules_dj_console_mk2": [
+    "Hercules",
+    "DJ Console MK2"
+  ],
+  "hercules_dj_console_mk4": [
+    "Hercules",
+    "DJ Console MK4"
+  ],
+  "hercules_dj_console_rmx": [
+    "Hercules",
+    "DJ Console RMX"
+  ],
+  "hercules_dj_console_rmx2": [
+    "Hercules",
+    "DJ Console RMX2"
+  ],
+  "hercules_djcontrol_MIX": [
+    "Hercules",
+    "DJControl MIX"
+  ],
+  "hercules_djcontrol_air": [
+    "Hercules",
+    "DJ Control AIR"
+  ],
+  "hercules_djcontrol_compact": [
+    "Hercules",
+    "DJControl Compact"
+  ],
+  "hercules_djcontrol_instinct": [
+    "Hercules",
+    "DJ Control Instinct"
+  ],
+  "hercules_djcontrol_jogvision": [
+    "Hercules",
+    "DJControl Jogvision"
+  ],
+  "hercules_djcontrol_mp3": [
+    "Hercules",
+    "DJ Control MP3"
+  ],
+  "hercules_djcontrol_starlight": [
+    "Hercules",
+    "DJControl Starlight"
+  ],
+  "hercules_p32_dj": [
+    "Hercules",
+    "P32 DJ"
+  ],
+  "icon_icontrols": [
+    "Icon",
+    "iControls"
+  ],
+  "icon_p1_nano": [
+    "Icon",
+    "P1-Nano"
+  ],
+  "ion_discover_dj": [
+    "Ion",
+    "Discover DJ"
+  ],
+  "keith_mcmillen_quneo": [
+    "Keith McMillen Instruments",
+    "QuNeo"
+  ],
+  "kontrol_dj_kdj500": [
+    "Kontrol DJ",
+    "KDJ500"
+  ],
+  "korg_nanokontrol": [
+    "Korg",
+    "nanoKONTROL"
+  ],
+  "korg_nanokontrol2": [
+    "Korg",
+    "nanoKONTROL2"
+  ],
+  "korg_nanopad2": [
+    "Korg",
+    "nanoPAD2"
+  ],
+  "m_audio_x_session_pro": [
+    "M-Audio",
+    "X-Session Pro"
+  ],
+  "miditech_midicontrol": [
+    "MidiTech",
+    "MidiControl"
+  ],
+  "mixman_dm2": [
+    "Mixman",
+    "DM2"
+  ],
+  "mixvibes_u_mix_control_2": [
+    "MixVibes",
+    "U-Mix Control 2"
+  ],
+  "mvave_smc_mixer": [
+    "M-Vave",
+    "SMC-Mixer"
+  ],
+  "mvave_smk-25-ii": [
+    "M-Vave",
+    "SMK-25 II"
+  ],
+  "native_instruments_traktor_kontrol_f1": [
+    "Native Instruments",
+    "Traktor Kontrol F1"
+  ],
+  "native_instruments_traktor_kontrol_s2_mk1": [
+    "Native Instruments",
+    "Traktor Kontrol S2 Mk1"
+  ],
+  "native_instruments_traktor_kontrol_s2_mk2": [
+    "Native Instruments",
+    "Traktor Kontrol S2 MK2"
+  ],
+  "native_instruments_traktor_kontrol_s2_mk3": [
+    "Native Instruments",
+    "Traktor Kontrol S2 MK3"
+  ],
+  "native_instruments_traktor_kontrol_s3": [
+    "Native Instruments",
+    "Traktor Kontrol S3"
+  ],
+  "native_instruments_traktor_kontrol_s4_mk2": [
+    "Native Instruments",
+    "Traktor Kontrol S4 MK2"
+  ],
+  "native_instruments_traktor_kontrol_s4_mk3": [
+    "Native Instruments",
+    "Traktor Kontrol S4 MK3"
+  ],
+  "native_instruments_traktor_kontrol_x1": [
+    "Native Instruments",
+    "Traktor Kontrol X1"
+  ],
+  "native_instruments_traktor_kontrol_z1": [
+    "Native Instruments",
+    "Traktor Kontrol Z1"
+  ],
+  "novation_dicer": [
+    "Novation",
+    "Dicer"
+  ],
+  "novation_launchpad_mini": [
+    "Novation",
+    "Launchpad Mini"
+  ],
+  "numark_dj2go": [
+    "Numark",
+    "DJ2Go"
+  ],
+  "numark_idj_live_ii": [
+    "Numark",
+    "iDJ Live II"
+  ],
+  "numark_mixtrack": [
+    "Numark",
+    "MIXTRACK"
+  ],
+  "numark_mixtrack_platinum": [
+    "Numark",
+    "Mixtrack Platinum"
+  ],
+  "numark_mixtrack_pro": [
+    "Numark",
+    "MixTrack Pro"
+  ],
+  "numark_mixtrack_pro_fx": [
+    "Numark",
+    "Mixtrack Pro FX"
+  ],
+  "numark_n4": [
+    "Numark",
+    "N4"
+  ],
+  "numark_ns7": [
+    "Numark",
+    "NS7"
+  ],
+  "numark_omni_control": [
+    "Numark",
+    "Omni Control"
+  ],
+  "numark_scratch": [
+    "Numark",
+    "Scratch"
+  ],
+  "numark_total_control": [
+    "Numark",
+    "Total Control"
+  ],
+  "numark_v7": [
+    "Numark",
+    "V7"
+  ],
+  "pioneer_cdj_2000": [
+    "Pioneer",
+    "CDJ-2000"
+  ],
+  "pioneer_cdj_350": [
+    "Pioneer",
+    "CDJ-350"
+  ],
+  "pioneer_cdj_850": [
+    "Pioneer",
+    "CDJ-850"
+  ],
+  "pioneer_ddj_200": [
+    "Pioneer",
+    "DDJ-200"
+  ],
+  "pioneer_ddj_400": [
+    "Pioneer",
+    "DDJ-400"
+  ],
+  "pioneer_ddj_FLX4": [
+    "Pioneer",
+    "DDJ-FLX4"
+  ],
+  "pioneer_ddj_sb": [
+    "Pioneer",
+    "DDJ-SB"
+  ],
+  "pioneer_ddj_sb2": [
+    "Pioneer",
+    "DDJ-SB2"
+  ],
+  "pioneer_ddj_sb3": [
+    "Pioneer",
+    "DDJ-SB3"
+  ],
+  "pioneer_ddj_sx": [
+    "Pioneer",
+    "DDJ-SX"
+  ],
+  "reloop_beatpad": [
+    "Reloop",
+    "Beatpad"
+  ],
+  "reloop_digital_jockey_2_controller_edition": [
+    "Reloop",
+    "Digital Jockey 2 Controller"
+  ],
+  "reloop_digital_jockey_2_interface_edition": [
+    "Reloop",
+    "Digital Jockey 2 Interface Edition"
+  ],
+  "reloop_jockey_3_master_edition": [
+    "Reloop",
+    "Jockey 3 ME"
+  ],
+  "reloop_mixage": [
+    "Reloop",
+    "Mixage"
+  ],
+  "roland_dj_505": [
+    "Roland",
+    "DJ-505"
+  ],
+  "soundless_studio_joymidi": [
+    "Soundless",
+    "joyMIDI"
+  ],
+  "stanton_djc_4": [
+    "Stanton",
+    "DJC.4"
+  ],
+  "stanton_scs1d": [
+    "Stanton",
+    "SCS.1d"
+  ],
+  "stanton_scs1m": [
+    "Stanton",
+    "SCS.1m"
+  ],
+  "stanton_scs3d": [
+    "Stanton",
+    "SCS.3d"
+  ],
+  "stanton_scs3m": [
+    "Stanton",
+    "SCS.3m"
+  ],
+  "tascam_us_428": [
+    "Tascam",
+    "US-428"
+  ],
+  "vestax_spin": [
+    "Vestax",
+    "Spin"
+  ],
+  "vestax_typhoon": [
+    "Vestax",
+    "Typhoon"
+  ],
+  "vestax_vci_100mki": [
+    "Vestax",
+    "VCI-100"
+  ],
+  "vestax_vci_100mkii": [
+    "Vestax",
+    "VCI-100MKII"
+  ],
+  "vestax_vci_300": [
+    "Vestax",
+    "VCI-300"
+  ],
+  "vestax_vci_400": [
+    "Vestax",
+    "VCI-400"
+  ]
+}
