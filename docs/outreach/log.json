@@ -585,8 +585,24 @@
       "url": "https://github.com/tuya-cloudcutter/tuya-cloudcutter/discussions/931",
       "published_at": "2026-11-04T16:31:28Z",
       "message": "messages/2026-11-04/tuya-cloudcutter.md",
-      "next_action": "Await a substantive response in the existing discussion; do not repeat the introduction. Imported profiles are not hardware tests.",
-      "outgoing_text_verified": true
+      "next_action": "Await any model-label search feedback in the thread.",
+      "outgoing_text_verified": true,
+      "responses": [
+        {
+          "url": "https://github.com/tuya-cloudcutter/tuya-cloudcutter/discussions/931#discussioncomment-20137135",
+          "by": "jomesili",
+          "received_at": "2026-12-04T12:51:27Z",
+          "summary": "Expressed interest; no model search or hardware result reported."
+        }
+      ],
+      "followups": [
+        {
+          "url": "https://github.com/tuya-cloudcutter/tuya-cloudcutter/discussions/931#discussioncomment-20194759",
+          "published_at": "2026-12-07T03:19:18Z",
+          "message": "messages/2026-12-07/cloudcutter-model-search.md",
+          "outgoing_text_verified": true
+        }
+      ]
     },
     {
       "name": "Fujihack",
