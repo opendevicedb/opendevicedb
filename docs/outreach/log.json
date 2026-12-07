@@ -2361,6 +2361,14 @@
       "status": "published_and_read_back",
       "message": "messages/2026-11-16/alcatel-triage-correction.md",
       "next_action": "Request 47 remains open for exact-device evidence; no Linux compatibility established."
+    },
+    {
+      "date": "2026-12-07T03:18:16Z",
+      "channel": "GitHub device owner reply",
+      "url": "https://github.com/opendevicedb/opendevicedb/issues/10#issuecomment-7470655436",
+      "status": "published_and_read_back",
+      "message": "messages/2026-12-07/s300-owner.md",
+      "next_action": "Await any owner-reported hardware NVR result. Firmware distribution history remains unknown."
     }
   ]
 }
