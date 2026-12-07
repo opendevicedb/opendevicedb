@@ -20,6 +20,7 @@ projects:
 install:
   - project: python-i2c-sht4x
     method: host-software
+    difficulty: medium
     guide: https://github.com/Sensirion/python-i2c-sht4x/blob/185b3a59fa769aadb314e3d05472e9229e5881d1/examples/example_usage_linux_sht4x.py
     notes: Select the I²C bus and address for the connected sensor before running the example.
 verification:

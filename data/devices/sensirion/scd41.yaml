@@ -20,6 +20,7 @@ projects:
 install:
   - project: python-i2c-scd4x
     method: host-software
+    difficulty: medium
     guide: https://github.com/Sensirion/python-i2c-scd4x/blob/f56016d60ff675112ddf47b973bcd1964a82193c/examples/example_scd41_single_shot_linux_scd4x.py
     notes: Run the Linux example on a host with access to the I²C bus.
 verification:
