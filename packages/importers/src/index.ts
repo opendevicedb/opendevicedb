@@ -42,6 +42,10 @@ import armbian from "./sources/armbian.ts";
 import circuitpython from "./sources/circuitpython.ts";
 import ubports from "./sources/ubports.ts";
 import droidian from "./sources/droidian.ts";
+import tinkerforge from "./sources/tinkerforge.ts";
+import mixxx from "./sources/mixxx.ts";
+import platformioStstm32 from "./sources/platformio-ststm32.ts";
+import espBsp from "./sources/esp-bsp.ts";
 import type { Source } from "./lib.ts";
 
 export * from "./lib.ts";
@@ -54,5 +58,5 @@ export const SOURCES: Source[] = [
   // Cameras: these map onto libgphoto2's records (camera-ids.ts), so they come after it.
   magiclantern, openmemories, pktriggercord, fujihack, chdk, cameraMods,
   asteroidos, nut, sigrok, gp2040ce, libratbag, opentabletdriver, openrazer,
-  meshtastic, armbian, circuitpython, ubports, droidian,
+  meshtastic, armbian, circuitpython, ubports, droidian, tinkerforge, mixxx, platformioStstm32, espBsp,
 ];
