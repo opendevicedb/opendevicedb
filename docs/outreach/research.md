@@ -845,3 +845,10 @@ The large Spatial Capture README sections already reviewed explicitly leave cont
 - tm_devices (Tektronix, Apache-2.0): `SupportedModels` enum, 110 models mapped to drivers; some values are families (`AFG3K`, `MSO5`).
 - pyLabLib (GPL-3.0): hand-written device list naming tested models ("Tested with TDS2002B…"); mostly prose.
 - InstrumentKit (AGPL-3.0): 91 modules; last release v1.0.0b2 (2025-02); lowest priority.
+
+## Incoming public feedback checked December 7, 2026
+
+- [PyMeasure, November 29](https://github.com/pymeasure/pymeasure/discussions/1587#discussioncomment-20010314). Marc found firmware-oriented fields confusing for instrument libraries and suggested distinguishing replacement firmware, OS drivers and software drivers, with type-specific page content.
+- [Macro-Video S300, November 29](https://github.com/opendevicedb/opendevicedb/issues/10#issuecomment-7259497201). An owner with the same board asks how the newer firmware was obtained and whether a hardware NVR shows both lenses over stock RTSP. Both questions need device-specific evidence.
+- [CloudCutter, December 4](https://github.com/tuya-cloudcutter/tuya-cloudcutter/discussions/931#discussioncomment-20137135). A reader expressed interest. No test or contribution reported.
+- [Meshtastic, November 17](https://github.com/meshtastic/firmware/discussions/12301#discussioncomment-19683351). A reader offered to explore model and hardware-revision coverage. No subsequent results in the thread at this check.
