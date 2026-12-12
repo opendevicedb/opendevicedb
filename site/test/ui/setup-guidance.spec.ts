@@ -20,3 +20,14 @@ test("firmware installation keeps flashing and mains precautions", async ({ page
   await expect(route.getByRole("link", { name: "Official guide", exact: true })).toBeVisible();
   await expect(route.getByRole("link", { name: "Open the official installer" })).toHaveCount(0);
 });
+
+test("mixed routes show firmware precautions only on the firmware card", async ({ page }) => {
+  await page.goto("/devices/nikon/dsc-d300/");
+  const setup = page.getByRole("region", { name: "Get started" });
+  const host = setup.locator("article").filter({ hasText: /Use libgphoto2/ });
+  const firmware = setup.locator("article").filter({ hasText: /Install Nikon-Patch from an SD card/ });
+  await expect(host.getByText(/compatible computer or phone/)).toBeVisible();
+  await expect(host.getByText(/Before flashing|void the warranty/i)).toHaveCount(0);
+  await expect(firmware.getByText("Before flashing")).toBeVisible();
+  await expect(firmware.getByText(/void the warranty/i)).toBeVisible();
+});
