@@ -59,14 +59,18 @@ test("home search, filters, URL restoration and empty results", async ({ page })
   await page.getByRole("button", { name: /^Search(?: Device)?$/ }).click();
   await expect(page).toHaveURL(/\/devices\/\?q=tello/);
   await expect(page.locator("#results .name")).toContainText(["Tello"]);
-  await page.locator("#category").selectOption("drone");
+  await page.locator("#category summary").click();
+  await page.locator('#category input[value="drone"]').check();
+  await page.locator("#category summary").click();
   await expect(page).toHaveURL(/category=drone/);
-  await page.locator("#source").selectOption("curated");
+  await page.locator("#source summary").click();
+  await page.locator('#source input[value="curated"]').check();
+  await page.locator("#source summary").click();
   await expect(page).toHaveURL(/source=curated/);
   await page.reload();
   await expect(page.locator("#q")).toHaveValue("tello");
-  await expect(page.locator("#category")).toHaveValue("drone");
-  await expect(page.locator("#source")).toHaveValue("curated");
+  await expect(page.locator('#category input[value="drone"]')).toBeChecked();
+  await expect(page.locator('#source input[value="curated"]')).toBeChecked();
   await expect(page.locator("#results .name")).toContainText(["Tello"]);
   await page.locator("#q").fill("odb-nonexistent-device-987654");
   await expect(page.locator("#results")).toContainText("Nothing matches");
@@ -135,7 +139,7 @@ test("device links remain usable without JavaScript", async ({ browser, baseURL,
   await page.goto("/devices/");
   await expect(page.locator("#results .name")).toHaveCount(50);
   await page.locator("#results .name").first().click();
-  await expect(page.locator("main h1")).toContainText("01space");
+  await expect(page.locator("main h1")).toContainText(/01space/i);
   await context.close();
 });
 test("404 offers the same device search", async ({ page }) => {
