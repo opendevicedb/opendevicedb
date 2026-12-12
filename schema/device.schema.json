@@ -31,6 +31,51 @@
         "zigbee_model": { "type": "array", "items": { "type": "string" } }
       }
     },
+    "zwave_js_configs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source", "manufacturer_id", "products"],
+        "properties": {
+          "source": { "type": "string", "format": "uri" },
+          "manufacturer_id": { "type": "string", "pattern": "^0x[0-9a-f]{4}$" },
+          "products": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["product_type", "product_id"],
+              "properties": {
+                "product_type": { "type": "string", "pattern": "^0x[0-9a-f]{4}$" },
+                "product_id": { "type": "string", "pattern": "^0x[0-9a-f]{4}$" }
+              }
+            }
+          },
+          "firmware": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": false,
+            "properties": {
+              "min": { "type": "string", "pattern": "^[0-9]+[.][0-9]+([.][0-9]+)?$" },
+              "max": { "type": "string", "pattern": "^[0-9]+[.][0-9]+([.][0-9]+)?$" }
+            }
+          },
+          "conditions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["pointer", "expression"],
+              "properties": {
+                "pointer": { "type": "string", "pattern": "^/" },
+                "expression": { "type": "string", "minLength": 1 }
+              }
+            }
+          }
+        }
+      }
+    },
     "status": { "enum": ["unknown", "in-progress", "partial-protocol", "controllable", "open-firmware"] },
     "summary": { "type": "string" },
     "vendor_support": {

@@ -5,8 +5,8 @@
 // Z-Wave product ids have no field of their own in the schema: they are stored in
 // identifiers.sku as "zwave:<manufacturerId>:<productType>:<productId>" so they are searchable.
 // Z-Wave is a published standard; Z-Wave JS is the open driver that controls these devices.
-import { makeId, today, type DeviceRecord, type InstallRoute } from "@opendevicedb/core";
-import { clean, firstMatch, githubFiles, githubRaw, mapLimit, deviceFirmwareFreedom, type Source } from "../lib.ts";
+import { makeId, today, type DeviceRecord, type InstallRoute, type ZwaveJsConfig } from "@opendevicedb/core";
+import { clean, firstMatch, githubFiles, githubRaw, githubRevision, mapLimit, deviceFirmwareFreedom, type Source } from "../lib.ts";
 
 const REPO = "zwave-js/zwave-js", BRANCH = "master";
 const DIR = "packages/config/config/devices";
@@ -168,8 +168,28 @@ export function zwaveInstall(guide: string): InstallRoute {
   };
 }
 
+const firmwareVersion = (v: unknown) =>
+  typeof v === "string" && /^[0-9]+[.][0-9]+([.][0-9]+)?$/.test(v) ? v : undefined;
+
+/** Keep literal conditions and where they occur. Do not evaluate them, or treat
+ * a conditional parameter or label as proof of a hardware revision. */
+function conditionsIn(value: unknown): NonNullable<ZwaveJsConfig["conditions"]> {
+  const out: NonNullable<ZwaveJsConfig["conditions"]> = [];
+  const walk = (node: unknown, pointer: string) => {
+    if (!node || typeof node !== "object") return;
+    for (const [key, child] of Object.entries(node)) {
+      const next = `${pointer}/${key.replace(/~/g, "~0").replace(/\//g, "~1")}`;
+      if (key === "$if" && typeof child === "string" && child.trim()) {
+        out.push({ pointer: next, expression: child });
+      } else walk(child, next);
+    }
+  };
+  walk(value, "");
+  return out;
+}
+
 /** One device file → records (one, or one per productId-conditional label). */
-export function fromDeviceFile(path: string, json: any, date = today()): DeviceRecord[] {
+export function fromDeviceFile(path: string, json: any, date = today(), revision = BRANCH): DeviceRecord[] {
   const dir = path.match(DEVICE_FILE)?.[1];
   if (!dir || !json || typeof json !== "object") return [];
   const vendorRaw = conditional(json.manufacturer).default;
@@ -181,7 +201,10 @@ export function fromDeviceFile(path: string, json: any, date = today()): DeviceR
   const devices: { pt: string; pid: string }[] = (Array.isArray(json.devices) ? json.devices : [])
     .map((d: any) => ({ pt: hex4(d?.productType), pid: hex4(d?.productId) }))
     .filter((d: any) => d.pt && d.pid);
-  const url = `https://github.com/${REPO}/blob/${BRANCH}/${path}`;
+  const url = `https://github.com/${REPO}/blob/${revision}/${path}`;
+  const min = firmwareVersion(json.firmwareVersion?.min);
+  const max = firmwareVersion(json.firmwareVersion?.max);
+  const conditions = conditionsIn(json);
   const zwId = (d: { pt: string; pid: string }) => `zwave:${mid}:${d.pt}:${d.pid}`;
 
   // Labels bound to a productId become their own record with that product's ids.
@@ -208,6 +231,13 @@ export function fromDeviceFile(path: string, json: any, date = today()): DeviceR
       ],
       category: zwaveCategory(description, g.label),
       identifiers: { sku: [...new Set([...variants, ...g.extra, ...g.devices.map(zwId)])] },
+      zwave_js_configs: [{
+        source: url,
+        manufacturer_id: mid,
+        products: [...new Map(g.devices.map(({ pt, pid }) => [`${pt}:${pid}`, { product_type: pt, product_id: pid }])).values()],
+        ...(min || max ? { firmware: { ...(min ? { min } : {}), ...(max ? { max } : {}) } } : {}),
+        ...(conditions.length ? { conditions } : {}),
+      }],
       status: "controllable",
       summary: description ? `${description} (Z-Wave).` : undefined,
       interfaces: [{ name: "Z-Wave", transport: "zwave", status: "documented", spec: url }],
@@ -225,11 +255,12 @@ const source: Source = {
   url: "https://devices.zwave-js.io/",
   license: "MIT",
   async fetch() {
-    const files = (await githubFiles(REPO, BRANCH)).filter((p) => DEVICE_FILE.test(p));
+    const revision = await githubRevision(REPO, BRANCH);
+    const files = (await githubFiles(REPO, revision)).filter((p) => DEVICE_FILE.test(p));
     let bad = 0;
     const out = await mapLimit(files, 12, async (p) => {
       try {
-        return fromDeviceFile(p, parseJsonc(await githubRaw(REPO, BRANCH, p)));
+        return fromDeviceFile(p, parseJsonc(await githubRaw(REPO, revision, p)), undefined, revision);
       } catch (e) {
         bad++;
         console.error(`zwave-js: ${p}: ${(e as Error).message}`);

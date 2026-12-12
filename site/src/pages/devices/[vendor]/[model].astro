@@ -77,6 +77,24 @@ const desc = r.summary ?? `${displayName(r.vendor, r.model)} (${r.category}): ${
 
   {r.install && r.install.length > 0 && <GetStarted record={r} reports={installReports} />}
 
+  {r.zwave_js_configs?.length ? (
+    <section aria-labelledby="zwave-configs">
+      <h2 id="zwave-configs">Z-Wave JS configurations</h2>
+      <p class="muted small">A matching model name is not enough. Check the device identifiers and installed firmware against the upstream configuration. Conditional settings do not necessarily identify a hardware revision.</p>
+      <ul>
+        {r.zwave_js_configs.map((config) => (
+          <li>
+            <a href={config.source}>{config.source.split("/").at(-1)}</a>
+            {" · "}Manufacturer <code>{config.manufacturer_id}</code>
+            {" · "}Firmware {config.firmware ? `${config.firmware.min ?? "?"}–${config.firmware.max ?? "?"}` : "range not recorded"}
+            {config.products.length > 0 && <>{" · "}{config.products.map((p) => `${p.product_type}:${p.product_id}`).join(", ")}</>}
+            {config.conditions?.length ? <>{" · "}{config.conditions.length} conditional settings or fields; see source</> : null}
+          </li>
+        ))}
+      </ul>
+    </section>
+  ) : null}
+
   <DeviceApplications record={r} />
 
   <dl class="facts card" style="margin-top:18px">

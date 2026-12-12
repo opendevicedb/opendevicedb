@@ -35,12 +35,22 @@ export interface InstallRoute {
   notes?: string;
 }
 
+/** One upstream config, not a claim of a distinct hardware revision. */
+export interface ZwaveJsConfig {
+  source: string;
+  manufacturer_id: string;
+  products: { product_type: string; product_id: string }[];
+  firmware?: { min?: string; max?: string };
+  conditions?: { pointer: string; expression: string }[];
+}
+
 export interface DeviceRecord {
   id: string;
   vendor: string;
   model: string;
   aliases?: string[];
   category: string;
+  zwave_js_configs?: ZwaveJsConfig[];
   identifiers?: Partial<Record<"fcc_id" | "usb" | "ble_names" | "chips" | "sku" | "zigbee_model", string[]>>;
   status: Status;
   summary?: string;
