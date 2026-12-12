@@ -56,6 +56,13 @@ function githubHeaders(): Record<string, string> {
   return token ? { authorization: `Bearer ${token}` } : {};
 }
 
+/** Resolve once so a bulk import reads a consistent upstream revision. */
+export async function githubRevision(repo: string, branch: string): Promise<string> {
+  const commit = await fetchJson(`https://api.github.com/repos/${repo}/commits/${encodeURIComponent(branch)}`, { headers: githubHeaders() });
+  if (typeof commit.sha !== "string" || !/^[0-9a-f]{40}$/.test(commit.sha)) throw new Error(`Missing commit SHA for ${repo}@${branch}`);
+  return commit.sha;
+}
+
 /** Paths of every blob in a repository branch (one API call). */
 export async function githubFiles(repo: string, branch: string): Promise<string[]> {
   const tree = await fetchJson(`https://api.github.com/repos/${repo}/git/trees/${branch}?recursive=1`, { headers: githubHeaders() });
