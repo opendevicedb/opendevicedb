@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import DirectoryFacet from "../../components/DirectoryFacet.astro";
 import DeviceRow from "../../components/DeviceRow.astro";
 import Icon from "../../components/Icon.astro";
 import { db, facet, sourceFacet, sourceName } from "../../lib/data.ts";
@@ -31,27 +32,12 @@ const setupOnly = index.filter((e) => e.cloud === "none" || e.cloud === "setup-o
         <input id="q" name="q" type="search" placeholder="Search by Model, vendor, FCC ID, USB vid:pid…" autocomplete="off" spellcheck="false" />
         <button class="btn primary" type="submit">Search <span class="search-label">Device</span></button>
       </div>
-      <div>
-        <label for="category">Category</label>
-        <select id="category" name="category">
-          <option value="">All categories</option>
-          {facet("category").map(([c, n]) => <option value={c}>{c} ({n.toLocaleString("en")})</option>)}
-        </select>
-      </div>
-      <div>
-        <label for="status">Status</label>
-        <select id="status" name="status">
-          <option value="">Any status</option>
-          {STATUSES.map((s) => <option value={s}>{STATUS_LABEL[s]} ({(statusCounts.get(s) ?? 0).toLocaleString("en")})</option>)}
-        </select>
-      </div>
-      <div>
-        <label for="source">Source</label>
-        <select id="source" name="source">
-          <option value="">All sources</option>
-          {sourceFacet().map(([s, n]) => <option value={s}>{sourceName(s)} ({n.toLocaleString("en")})</option>)}
-        </select>
-      </div>
+      <DirectoryFacet name="category" label="Category" options={facet("category").map(([value, n]) =>
+        ({ value, label: `${value} (${n.toLocaleString("en")})` }))} />
+      <DirectoryFacet name="status" label="Status" options={STATUSES.map((value) =>
+        ({ value, label: `${STATUS_LABEL[value]} (${(statusCounts.get(value) ?? 0).toLocaleString("en")})` }))} />
+      <DirectoryFacet name="source" label="Source" options={sourceFacet().map(([value, n]) =>
+        ({ value, label: `${sourceName(value)} (${n.toLocaleString("en")})` }))} />
       <div>
         <label for="install">Install</label>
         <select id="install" name="install">
