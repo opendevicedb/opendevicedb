@@ -4,16 +4,30 @@
 // (/api/wanted.json) are searched along with the devices and badged "👍 N want it".
 import { search, wantedToIndexEntry, wantedIssueUrl, type IndexEntry, type WantedEntry } from "@opendevicedb/core/browser";
 import { STATUS_LABEL, displayName } from "../lib/config.ts";
+import { filterEntries, readFilters, writeFilters, type FilterGroup } from "../lib/device-filters.ts";
 
 const PAGE = 50;
 const root = document.getElementById("directory")!;
 const form = root.querySelector<HTMLFormElement>("form")!;
 const qEl = form.querySelector<HTMLInputElement>("#q")!;
-const catEl = form.querySelector<HTMLSelectElement>("#category")!;
-const stEl = form.querySelector<HTMLSelectElement>("#status")!;
-const srcEl = form.querySelector<HTMLSelectElement>("#source")!;
-const instEl = form.querySelector<HTMLSelectElement>("#install")!;
-const cloudEl = form.querySelector<HTMLSelectElement>("#cloud")!;
+const facets = (["category", "status", "source"] as const).map((key) => {
+  const element = form.querySelector<HTMLDetailsElement>(`[data-facet="${key}"]`)!;
+  const inputs = Array.from(element.querySelectorAll<HTMLInputElement>("input"));
+  return { key, element, inputs, selection: element.querySelector<HTMLElement>("[data-selection]")! };
+});
+const single = (["install", "cloud"] as const).map((key) => ({
+  key, element: form.querySelector<HTMLSelectElement>(`#${key}`)!,
+}));
+const groups: FilterGroup[] = [
+  ...facets.map(({ key, inputs }) => ({
+    key, multiple: true, options: inputs.map(({ value }) => value),
+  })),
+  ...single.map(({ key, element }) => ({
+    key, multiple: false,
+    options: Array.from(element.options).map(({ value }) => value).filter(Boolean),
+  })),
+];
+let filters = readFilters(new URLSearchParams(location.search), groups);
 const list = root.querySelector<HTMLElement>("#results")!;
 const count = root.querySelector<HTMLElement>("#count")!;
 const pager = root.querySelector<HTMLElement>("#pager")!;
@@ -87,29 +101,15 @@ function requestUrl(): string {
 function syncUrl() {
   const p = new URLSearchParams();
   if (qEl.value.trim()) p.set("q", qEl.value.trim());
-  if (catEl.value) p.set("category", catEl.value);
-  if (stEl.value) p.set("status", stEl.value);
-  if (srcEl.value) p.set("source", srcEl.value);
-  if (instEl.value) p.set("install", instEl.value);
-  if (cloudEl.value) p.set("cloud", cloudEl.value);
-  if (page > 1) p.set("page", String(page));
-  const qs = p.toString();
+  const next = writeFilters(p, filters);
+  if (page > 1) next.set("page", String(page));
+  const qs = next.toString();
   history.replaceState(null, "", qs ? `?${qs}` : location.pathname);
 }
 
 function render() {
   if (!index) return;
-  const inst = instEl.value, cloud = cloudEl.value;
-  // "setup-only" also keeps devices that need no cloud at all (IndexEntry.cloud is the best project's).
-  const cloudOk = (e: IndexEntry) => !cloud || e.cloud === "none" || (cloud === "setup-only" && e.cloud === "setup-only");
-  const pool = srcEl.value || inst || cloud
-    ? index.filter((e) => (!srcEl.value || e.sources.includes(srcEl.value)) && (!inst || (inst === "any" ? !!e.install : e.install === inst)) && cloudOk(e))
-    : index;
-  const hits = search(pool, qEl.value, {
-    category: catEl.value || undefined,
-    status: (stEl.value || undefined) as IndexEntry["status"] | undefined,
-    limit: Infinity,
-  });
+  const hits = search(filterEntries(index, filters), qEl.value, { limit: Infinity });
   const pages = Math.max(1, Math.ceil(hits.length / PAGE));
   if (page > pages) page = pages;
   const slice = hits.slice((page - 1) * PAGE, page * PAGE);
@@ -140,7 +140,37 @@ function update(resetPage = true) {
 
 form.addEventListener("submit", (ev) => { ev.preventDefault(); update(); });
 qEl.addEventListener("input", () => update());
-for (const el of [catEl, stEl, srcEl, instEl, cloudEl]) el.addEventListener("change", () => update());
+function syncControls() {
+  for (const { key, element, inputs, selection } of facets) {
+    for (const input of inputs) input.checked = filters[key].includes(input.value);
+    const selected = filters[key].length;
+    selection.textContent = selected ? `${selected} selected` : "Any";
+    element.toggleAttribute("data-active", selected > 0);
+  }
+  for (const { key, element } of single) element.value = filters[key][0] ?? "";
+}
+form.addEventListener("change", (ev) => {
+  const target = ev.target;
+  if (!(target instanceof HTMLInputElement || target instanceof HTMLSelectElement) || target === qEl) return;
+  const facet = facets.find(({ key }) => key === target.name);
+  const select = single.find(({ element }) => element === target);
+  if (facet) {
+    filters[facet.key] = facet.inputs.filter((input) => input.checked).map((input) => input.value);
+  } else if (select) {
+    filters[select.key] = select.element.value ? [select.element.value] : [];
+  } else return;
+  syncControls();
+  update();
+});
+for (const { element } of facets) {
+  element.addEventListener("keydown", (ev) => {
+    if (ev.key === "Escape" && element.open) {
+      element.open = false;
+      element.querySelector("summary")?.focus();
+      ev.preventDefault();
+    }
+  });
+}
 qEl.addEventListener("focus", () => { load().catch(() => {}); }, { once: true });
 pager.addEventListener("click", (ev) => {
   const b = (ev.target as HTMLElement).closest<HTMLButtonElement>("button[data-go]");
@@ -152,7 +182,8 @@ pager.addEventListener("click", (ev) => {
 
 // Restore state from the URL (links from the home page, category links on device pages).
 const params = new URLSearchParams(location.search);
-const setIf = (el: HTMLInputElement | HTMLSelectElement, k: string) => { const v = params.get(k); if (v !== null) el.value = v; };
-setIf(qEl, "q"); setIf(catEl, "category"); setIf(stEl, "status"); setIf(srcEl, "source"); setIf(instEl, "install"); setIf(cloudEl, "cloud");
-page = Math.max(1, Number(params.get("page")) || 1);
+qEl.value = params.get("q") ?? "";
+syncControls();
+const initialPage = Number(params.get("page"));
+page = Number.isSafeInteger(initialPage) && initialPage > 0 ? initialPage : 1;
 if ([...params.keys()].length) update(false);

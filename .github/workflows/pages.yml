@@ -7,6 +7,12 @@ on:
   issues:
     types: [opened, closed, reopened, edited, deleted] # device requests (wanted.json), install reports (install-reports.json)
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      checkout_ref:
+        description: "Branch to build after a snapshot import"
+        type: string
+        default: ""
 permissions:
   contents: read
   issues: read
@@ -20,6 +26,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.checkout_ref || github.sha }}
       - uses: actions/setup-node@v5
         with: { node-version: 26, cache: npm }
       - run: npm ci

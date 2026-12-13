@@ -9,6 +9,8 @@ import { STATUS_LABEL, displayName } from "../lib/config.ts";
 import { compatibleApplications } from "@opendevicedb/components/browser";
 import { loadComponentRegistry, openApplication } from "./applications.ts";
 
+import { probeAppUrl, probeAppTitle } from "../lib/probe-apps.ts";
+
 const nav = navigator as any;
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const out = $("out"), title = $("out-title"), readEl = $("out-read"), notes = $("out-notes");
@@ -213,10 +215,18 @@ async function showUsbApplications(device: any, deviceId?: string) {
     const registry = await loadComponentRegistry();
     if (currentUsbDevice !== device) return;
     const applications = compatibleApplications(registry, { usb: true, deviceId });
-    if (!applications.length) return;
+    const standalone = probeAppUrl(deviceId);
+    if (!applications.length && !standalone) return;
     const section = document.createElement("section"); section.className = "detect-applications card";
     const heading = document.createElement("h3"); heading.textContent = "Use the selected USB device"; section.append(heading);
     const actions = document.createElement("div"); actions.className = "device-app-actions"; section.append(actions);
+    if (standalone) {
+      const link = document.createElement("a");
+      link.href = standalone;
+      link.textContent = probeAppTitle;
+      link.className = "btn primary";
+      actions.append(link);
+    }
     const examples = document.createElement("details"); const summary = document.createElement("summary"); summary.textContent = "USB technical examples"; examples.append(summary);
     const note = document.createElement("p"); note.textContent = "These examples and utilities demonstrate components or read an existing driver. Check each tool’s requirements."; examples.append(note);
     for (const app of applications) {

@@ -23,34 +23,48 @@ const REVERSIBLE: Record<string, string> = { yes: "Yes", no: "No", partial: "Par
 const plural = (n: number, w: string) => `${n} ${w}`;
 const cards = routes.map((route) => {
   const s = summarizeReports(reportsForRoute(reports, r.id, route, routes));
-  return { route, s, danger: isDangerousRoute(route), report: installReportUrl({ id: r.id, route }) };
+  // Host software and pairing work without flashing the device. Keep existing precautions
+  // on every other method, including the catch-all "other", when the guide calls for it.
+  const hostSoftware = route.method === "host-software";
+  const pairing = route.method === "pairing";
+  const firmwarePrecautions = !hostSoftware && !pairing;
+  const setup = hostSoftware
+    ? "Install the software on a compatible computer or phone, then follow the guide to connect this device."
+    : pairing ? "Use a compatible hub and follow the guide to pair this device." : DIFFICULTY[route.difficulty];
+  return {
+    route, s, setup, firmwarePrecautions, danger: isDangerousRoute(route),
+    report: installReportUrl({ id: r.id, route }),
+  };
 });
 ---
 <section class="get-started" aria-labelledby="get-started">
   <h2 id="get-started">Get started</h2>
   <p class="muted">
-    {routes.length === 1 ? "One known way" : `${routes.length} known ways`} to put open firmware or software on this device, easiest first.
+    {routes.length === 1 ? "One setup option." : `${routes.length} setup options, easiest first.`}
     Each one links to the project's own instructions.
   </p>
-  <div class="card checklist">
-    <strong>Before you start</strong>
-    <ul>
-      <li>Back up your data and settings (and the stock firmware, when the guide says how).</li>
-      <li>Check the exact model, hardware revision and firmware version against the guide: a close model may not work.</li>
-      <li>Charge the battery or use a stable power supply; do not unplug during the install.</li>
-    </ul>
-  </div>
 
   <div class="routes">
-    {cards.map(({ route, s, danger, report }) => (
+    {cards.map(({ route, s, setup, firmwarePrecautions, danger, report }) => (
       <article class:list={["card", "route", `d-${route.difficulty}`, { danger }]}>
         <div class="route-head">
           <h3><Icon name="device-DishWasher" />{routeTitle(route)}</h3>
-          <span class:list={["badge", `diff-${route.difficulty}`]} title={DIFFICULTY[route.difficulty]}>Install: {route.difficulty}</span>
+          <span class:list={["badge", `diff-${route.difficulty}`]} title={setup}>Install: {route.difficulty}</span>
         </div>
-        <p class="small muted">{DIFFICULTY[route.difficulty]}{projectUrl(route.project) && <> · <a href={projectUrl(route.project)}>{route.project}</a></>}</p>
+        <p class="small muted">{setup}{projectUrl(route.project) && <> · <a href={projectUrl(route.project)}>{route.project}</a></>}</p>
         {danger && (
           <p class="warn" role="note"><strong>Mains voltage.</strong> This device runs on mains power and must be opened: never open it while it is plugged in. For experienced users only.</p>
+        )}
+        {firmwarePrecautions && (
+          <div class="checklist">
+            <strong>{route.method === "other" ? "If the guide requires flashing" : "Before flashing"}</strong>
+            <ul>
+              <li>Back up your data and settings (and the stock firmware, when the guide says how).</li>
+              <li>Check the exact model, hardware revision and firmware version against the guide: a close model may not work.</li>
+              <li>Charge the battery or use a stable power supply; do not unplug during the install.</li>
+            </ul>
+            <p class="small muted">Flashing is at your own risk and may void the warranty.</p>
+          </div>
         )}
         <dl class="facts route-facts">
           {route.tools && route.tools.length > 0 && <><dt>You need</dt><dd>{route.tools.join(", ")}</dd></>}
@@ -85,19 +99,16 @@ const cards = routes.map((route) => {
     ))}
   </div>
   <p class="small muted">
-    OpenDeviceDB links to each project's own instructions and tools; nothing is flashed from this site.
-    Flashing is at your own risk and may void the warranty.
+    OpenDeviceDB links to each project's own instructions and tools.
     {reports.length > 0 && <> · <a href={reportsSearchUrl(r.id)}>{reports.length} install report{reports.length === 1 ? "" : "s"} for this device</a></>}
   </p>
 </section>
 
 <style>
   .get-started { --ok: #a5e8cb; --mid: #ffd49a; --bad: #fda4af; margin-top: 48px; }
-  .checklist { margin: 24px 0; padding: 0; border: 0; background: transparent; }
-  .checklist strong { font-size: 20px; font-weight: 600; }
-  .checklist ul { margin: 16px 0 0; padding-left: 21px; color: var(--muted); font-size: 14px; }
+  .checklist ul { margin: 8px 0; padding-left: 21px; color: var(--muted); font-size: 14px; }
   .checklist li + li { margin-top: 4px; }
-  .routes { display: grid; gap: 24px; grid-template-columns: minmax(0, 1fr); }
+  .routes { display: grid; margin-top: 24px; gap: 24px; grid-template-columns: minmax(0, 1fr); }
   .route { display: flex; flex-direction: column; gap: 24px; min-width: 0; padding: 32px; background: radial-gradient(ellipse at 110% 130%, #e2e300, #330365 50%); box-shadow: 0 16px 30px #00000019; }
   .route.danger { border-color: var(--bad); }
   .route p { margin: 0; }

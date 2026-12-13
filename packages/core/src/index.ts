@@ -107,6 +107,9 @@ export function mergeRecords(a: DeviceRecord, b: DeviceRecord): DeviceRecord {
     ...a,
     aliases: [...new Set([...(a.aliases ?? []), ...(b.aliases ?? [])])],
     identifiers: mergeIdentifiers(a.identifiers, b.identifiers),
+    ...(a.zwave_js_configs || b.zwave_js_configs ? {
+      zwave_js_configs: uniqBy([...(a.zwave_js_configs ?? []), ...(b.zwave_js_configs ?? [])], (c) => JSON.stringify(c)),
+    } : {}),
     status: statusRank(a.status) >= statusRank(b.status) ? a.status : b.status,
     summary: a.summary ?? b.summary,
     interfaces: uniqBy([...(a.interfaces ?? []), ...(b.interfaces ?? [])], (i) => `${i.transport}:${i.name}`),

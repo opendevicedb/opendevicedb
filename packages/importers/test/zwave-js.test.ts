@@ -135,3 +135,47 @@ test("zwave-js install route: pairing, guided by the product's page in the confi
   const [bare] = fromDeviceFile(`${DIR}/0x0001/x.json`, { manufacturer: "HomePro", label: "ZDW103" }, D);
   assert.equal(bare.install![0].guide, "https://zwave-js.github.io/zwave-js-ui/#/getting-started/quick-start");
 });
+
+test("zwave-js preserves ZEN72 firmware conditions as config evidence, not hardware revisions", () => {
+  // Selected fields from the upstream MIT-licensed ZEN72 configuration.
+  const rev = "a4e95585024b56ec7e3d7b342e204f6cb88b2519";
+  const path = `${DIR}/0x027a/zen72.json`;
+  const expr = "firmwareVersion >= 2.0 && firmwareVersion < 10.0 || firmwareVersion >= 10.20";
+  const recs = fromDeviceFile(path, {
+    manufacturer: "Zooz", manufacturerId: "0x027a", label: "ZEN72", description: "Dimmer",
+    devices: [{ productType: "0x7000", productId: "0xa002" }],
+    firmwareVersion: { min: "0.0", max: "255.255" },
+    associations: { "4": { $if: expr, label: "Remote Dimming", maxNodes: 5 } },
+  }, D, rev);
+  allValid(recs);
+  assert.equal(recs.length, 1);
+  assert.equal(recs[0].id, "zooz/zen72");
+  assert.deepEqual(recs[0].zwave_js_configs, [{
+    source: `https://github.com/zwave-js/zwave-js/blob/${rev}/${path}`,
+    manufacturer_id: "0x027a",
+    products: [{ product_type: "0x7000", product_id: "0xa002" }],
+    firmware: { min: "0.0", max: "255.255" },
+    conditions: [{ pointer: "/associations/4/$if", expression: expr }],
+  }]);
+});
+
+test("zwave-js same-label configs retain independent fingerprints, ranges and conditions after merging", () => {
+  const one = (name: string, pid: string, min: string, max: string) => fromDeviceFile(`${DIR}/0x0001/${name}.json`, {
+    manufacturer: "HomePro", label: "ZDW103", devices: [{ productType: "0x4457", productId: pid }],
+    firmwareVersion: { min, max },
+    paramInformation: [{ $if: "firmwareVersion >= 1.5" }],
+  }, D)[0];
+  const a = one("a", "0x3033", "1.0", "1.99");
+  const b = one("b", "0x3034", "2.0", "2.99");
+  const f = finalize([a, a, b]);
+  assert.equal(f.invalid, 0);
+  assert.equal(f.records.length, 1);
+  allValid(f.records);
+  assert.deepEqual(f.records[0].zwave_js_configs, [...a.zwave_js_configs!, ...b.zwave_js_configs!]);
+  assert.deepEqual(f.records[0].zwave_js_configs?.map((c) => [
+    c.products[0].product_id, c.firmware?.min, c.firmware?.max, c.conditions?.[0].pointer,
+  ]), [
+    ["0x3033", "1.0", "1.99", "/paramInformation/0/$if"],
+    ["0x3034", "2.0", "2.99", "/paramInformation/0/$if"],
+  ]);
+});
