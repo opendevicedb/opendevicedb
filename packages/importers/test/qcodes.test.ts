@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { search, toIndexEntry } from "@opendevicedb/core";
 import { finalize } from "../src/lib.ts";
 import { DRIVERS, EXCLUDED, drivers, fromDrivers, instrumentClasses, pythonClasses } from "../src/sources/qcodes.ts";
 
@@ -26,11 +27,45 @@ test("qcodes driver naming two products gives one record per product, each namin
 test("qcodes records validate and do not claim a hardware test", () => {
   const f = finalize(fromDrivers(drivers(), "v0.62.0", "2026-11-10"));
   assert.equal(f.invalid, 0);
-  assert.equal(f.records.length, drivers().length);
+  assert.equal(f.records.length, drivers().length - 2);
   for (const r of f.records) {
     assert.equal(r.status, "controllable");
     assert.match(r.summary!, /not an OpenDeviceDB hardware test/);
   }
+});
+
+test("qcodes searches both historical brands without dropping either driver", () => {
+  const items = drivers().reverse(); // the canonical brand and setup order do not depend on table order
+  const { records } = finalize(fromDrivers(items, "v0.63.0", "2026-12-14"));
+  const index = records.map((r) => toIndexEntry(r));
+  for (const model of ["34410A", "34411A"]) {
+    const id = `keysight/${model.toLowerCase()}`;
+    const record = records.find((r) => r.id === id)!;
+    assert.ok(record);
+    assert.deepEqual(record.aliases, [`Agilent ${model}`]);
+    for (const vendor of ["Agilent", "Keysight"]) {
+      assert.deepEqual(search(index, `${vendor} ${model}`).map((r) => r.id), [id]);
+    }
+    const names = [`QCoDeS (Keysight${model})`, `QCoDeS (Agilent${model})`];
+    assert.deepEqual(record.projects?.map((p) => p.name), names);
+    assert.deepEqual(record.projects?.map((p) => p.url), [
+      `https://github.com/microsoft/Qcodes/blob/v0.63.0/src/qcodes/instrument_drivers/Keysight/Keysight_${model}_submodules.py`,
+      `https://github.com/microsoft/Qcodes/blob/v0.63.0/src/qcodes/instrument_drivers/agilent/Agilent_${model}.py`,
+    ]);
+    assert.deepEqual(record.install?.map((route) => route.project), names);
+    assert.deepEqual(record.install?.map((route) => route.guide), [
+      "https://microsoft.github.io/Qcodes/drivers_api/Keysight.html",
+      "https://microsoft.github.io/Qcodes/drivers_api/Agilent.html",
+    ]);
+  }
+});
+
+test("qcodes does not merge unrelated products with matching model strings", () => {
+  const items = drivers([
+    ["agilent/Agilent_34465A.py", "Agilent34465A", "34465A"],
+    ["Keysight/Keysight_34465A.py", "Keysight34465A", "34465A"],
+  ]);
+  assert.deepEqual(fromDrivers(items, "v0.63.0").map((r) => r.id), ["agilent/34465a", "keysight/34465a"]);
 });
 
 test("qcodes class scanners read top-level classes and flag only instrument subclasses for review", () => {

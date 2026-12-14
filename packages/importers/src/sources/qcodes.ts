@@ -200,22 +200,51 @@ export const instrumentClasses = (src: string): string[] =>
 
 const known = new Set(DRIVERS.map((d) => d[1]));
 
+// Two explicit rebrands, not a general rule for matching model strings.
+// Agilent named both in 2006; Keysight retained the numbers in its rebrand:
+// https://www.keysight.com/mr/en/assets/9018-19728/release-notes/9018-19728.html
+// https://www.keysight.com/ca/en/lib/software-detail/driver/34410a-34411a-l4411a-digital-multimeter-ivi-and-matlab-instrument-drivers-1639470.html
+const REBRANDED_MULTIMETERS = new Set(["34410A", "34411A"]);
+
+function isRebrandedMultimeter(d: Driver): boolean {
+  return REBRANDED_MULTIMETERS.has(d.model) && (
+    (d.dir === "agilent" && d.cls === `Agilent${d.model}` && d.file === `agilent/Agilent_${d.model}.py`) ||
+    (d.dir === "Keysight" && d.cls === `Keysight${d.model}` && d.file === `Keysight/Keysight_${d.model}_submodules.py`)
+  );
+}
+
+function canonicalVendor(d: Driver): string {
+  return isRebrandedMultimeter(d) ? "Keysight" : d.vendor;
+}
+
 export function fromDrivers(items: Driver[], version: string, date = today()): DeviceRecord[] {
-  return items.map((d) => {
-    const docs = VENDORS[d.dir].docs;
+  const groups = new Map<string, Driver[]>();
+  for (const d of items) {
+    const id = makeId(canonicalVendor(d), d.model);
+    const group = groups.get(id);
+    if (group) group.push(d);
+    else groups.set(id, [d]);
+  }
+  return [...groups].map(([id, group]) => {
+    const d = group.find((driver) => driver.vendor === canonicalVendor(driver)) ?? group[0];
+    const vendor = canonicalVendor(d);
+    const rebranded = group.some(isRebrandedMultimeter);
+    const ordered = [d, ...group.filter((driver) => driver !== d)];
     const twins = items.filter((o) => o.cls === d.cls && o.model !== d.model).map((o) => o.model);
     return {
-      id: makeId(d.vendor, d.model), vendor: d.vendor, model: d.model,
+      id, vendor, model: d.model,
+      ...(rebranded ? { aliases: [`Agilent ${d.model}`] } : {}),
       category: "test-instrument", status: "controllable",
-      summary: `Remote control and data acquisition from Python with the QCoDeS ${d.cls} driver (${version}).${twins.length ? ` The same driver class also covers the ${twins.join(", ")}.` : ""} Available features depend on the driver, the instrument's options and firmware; this is not an OpenDeviceDB hardware test.`,
-      projects: [{
-        name: `QCoDeS (${d.cls})`, url: `https://github.com/${REPO}/blob/${version}/${ROOT}/${d.file}`, kind: "driver", license: "MIT",
+      summary: `Remote control and data acquisition from Python with ${ordered.length === 1 ? `the QCoDeS ${d.cls} driver` : `the QCoDeS drivers ${ordered.map((o) => o.cls).join(" and ")}`} (${version}).${twins.length ? ` The same driver class also covers the ${twins.join(", ")}.` : ""} Available features depend on the driver, the instrument's options and firmware; this is not an OpenDeviceDB hardware test.`,
+      projects: ordered.map((driver) => ({
+        name: `QCoDeS (${driver.cls})`, url: `https://github.com/${REPO}/blob/${version}/${ROOT}/${driver.file}`, kind: "driver" as const, license: "MIT",
         freedom: { notes: "The open driver talks to the instrument's existing firmware over its remote interface (typically VISA: GPIB, USB, LAN or serial). It does not replace or establish the license of the instrument firmware." },
-      }],
-      install: [{
-        project: `QCoDeS (${d.cls})`, method: "host-software", guide: docs ? `${DOCS}${docs}.html` : `${DOCS}index.html`, difficulty: "medium",
+      })),
+      install: ordered.map((driver) => ({
+        project: `QCoDeS (${driver.cls})`, method: "host-software" as const,
+        guide: `${DOCS}${VENDORS[driver.dir].docs ?? "index"}.html`, difficulty: "medium" as const,
         notes: "Install QCoDeS (pip install qcodes) and a VISA backend where the driver uses VISA, then instantiate the driver class with the instrument's resource address. Check the driver documentation for required instrument options and firmware.",
-      }],
+      })),
       provenance: { sources: ["qcodes"] }, updated: date,
     } satisfies DeviceRecord;
   });
@@ -236,8 +265,9 @@ const source: Source = {
     const unreviewed = (await mapLimit(others, 6, async (p) => instrumentClasses(await githubRaw(REPO, version, p)).map((c) => `${p.slice(ROOT.length + 1)}:${c}`)))
       .flat().filter((c) => !EXCLUDED.has(c.split(":")[1]) && !known.has(c.split(":")[1]));
     if (unreviewed.length) console.error(`qcodes ${version}: unreviewed driver classes (not imported): ${unreviewed.join(", ")}`);
-    console.error(`qcodes ${version}: ${items.length} records from ${new Set(items.map((d) => d.cls)).size} driver classes`);
-    return fromDrivers(items, version);
+    const records = fromDrivers(items, version);
+    console.error(`qcodes ${version}: ${records.length} records from ${new Set(items.map((d) => d.cls)).size} driver classes`);
+    return records;
   },
 };
 export default source;
