@@ -1,0 +1,22 @@
+id: woox/r5024
+vendor: WOOX
+model: R5024
+category: smart-plug
+status: open-firmware
+summary: >-
+  One contributor reported Tasmota working via serial on two units with board
+  SZ-CL02-5000C1. The legacy wireless method did not work on either unit.
+  Exact stock firmware and compatibility with other revisions are unknown.
+  Mains-powered device; do not open it while connected to mains.
+verification:
+  - method: manual
+    by: zx97
+    date: 2026-12-14
+    firmware: Tasmota Lite 9.2.0
+    notes: >-
+      Community report #71, not independently reproduced. The relay, button
+      and LED worked on the two reported units. This is not a recommendation
+      to install the firmware version listed here.
+provenance:
+  ai_assisted: true
+updated: 2026-12-15
