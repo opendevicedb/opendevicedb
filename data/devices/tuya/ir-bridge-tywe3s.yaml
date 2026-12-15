@@ -1,0 +1,68 @@
+id: tuya/ir-bridge-tywe3s
+vendor: Tuya
+model: WiFi IR bridge (TYWE3S)
+aliases:
+  - Tuya IR remote controller
+  - TYWE3S IR bridge
+category: hub
+status: open-firmware
+summary: >-
+  Unbranded Tuya Wi-Fi infrared bridge on the TYWE3S module: ESP8266EX with a
+  2 MB GigaDevice GD25Q16 flash. The stock firmware is patched, the TLS-PSK
+  handshake answers an identity starting with 02 and fails with
+  DECRYPTION_FAILED_OR_BAD_RECORD_MAC, so the over-the-air route is closed. The
+  PCB carries a labelled through-hole header (3V3, RST, TX, RX, IO0, IO2, GND):
+  the 2 MB flash reads and writes over UART without soldering. ESPHome exposes
+  the emitter and the 38 kHz receiver through the IR/RF proxy component. USB
+  powered, no mains inside.
+identifiers:
+  chips:
+    - ESP8266EX
+    - TYWE3S
+  sku:
+    - 179-S06-191108
+interfaces:
+  - name: Infrared emitter and receiver
+    transport: other
+    status: documented
+    confidence: high
+    notes: >-
+      Emitter is the ring of six infrared LEDs, switched through four
+      transistors by GPIO14. Receiver is the 38 kHz demodulator inside that
+      ring, on GPIO5. Status LED (LED8) is GPIO4 and the case button is GPIO13,
+      active low with the internal pull-up.
+  - name: Programming header
+    transport: uart
+    status: documented
+    confidence: high
+    notes: >-
+      Through-hole pads labelled 3V3, RST, TX, RX, IO0, IO2 and GND. GPIO0 low
+      at reset enters the bootloader. The board keeps its USB supply, so only
+      GND, TX, RX and GPIO0 connect to the adapter, with a 1 kΩ resistor in
+      series on the adapter TX line.
+projects:
+  - name: ESPHome
+    url: https://esphome.io/components/ir_rf_proxy/
+    kind: firmware
+    license: GPL-3.0
+    freedom:
+      nonfree: []
+      cloud: none
+verification:
+  - method: manual
+    by: zx97
+    date: "2026-12-15"
+    firmware: ESPHome 2026.11.3
+    notes: >-
+      OTA refused on this unit (identity 02, handshake failed, nothing written).
+      ESPHome written over the header with esptool, no solder joint opened.
+      Emitter and receiver exercised: NEC frames decoded from a remote control,
+      status LED and case button respond. Full 2 MB stock read taken before the
+      write.
+provenance:
+  ai_assisted: true
+  tools:
+    - esptool
+    - ESPHome
+    - tuya-convert
+updated: "2026-12-15"
