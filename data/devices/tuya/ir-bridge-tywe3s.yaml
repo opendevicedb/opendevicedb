@@ -40,6 +40,22 @@ interfaces:
       at reset enters the bootloader. The board keeps its USB supply, so only
       GND, TX, RX and GPIO0 connect to the adapter, with a 1 kΩ resistor in
       series on the adapter TX line.
+install:
+  - project: ESPHome
+    method: serial
+    guide: https://esphome.io/guides/physical_device_connection/
+    difficulty: medium
+    tools:
+      - esptool
+    opens_device: true
+    mains_powered: false
+    brick_risk: low
+    reversible: "yes"
+    notes: >-
+      Clipped case, no screws. Inside, a labelled through-hole header (3V3,
+      RST, TX, RX, IO0, IO2, GND) takes jumper wires without soldering.
+      GPIO0 low at reset enters the bootloader; the board keeps its USB supply.
+      The over-the-air route is closed on this firmware.
 projects:
   - name: ESPHome
     url: https://esphome.io/components/ir_rf_proxy/
