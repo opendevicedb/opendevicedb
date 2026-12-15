@@ -44,7 +44,7 @@ install:
   - project: ESPHome
     method: serial
     guide: https://esphome.io/guides/physical_device_connection/
-    difficulty: hard
+    difficulty: medium
     tools:
       - esptool
     opens_device: true
