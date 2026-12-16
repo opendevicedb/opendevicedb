@@ -58,14 +58,30 @@
     {
       "name": "Open Source Imaging Initiative",
       "channel": "email",
-      "status": "sent",
+      "status": "substantive_response_received",
       "recipient": "info@opensourceimaging.org",
       "sent_at": "2026-11-04T08:29:10.000Z",
       "subject": "OpenDeviceDB — exploring links with the Open Source Imaging Initiative",
       "message": "messages/2026-11-04/open-source-imaging-initiative.md",
       "contact_source": "https://www.opensourceimaging.org/2016/05/01/about/",
       "outgoing_text_verified": true,
-      "next_action": "Await a substantive response; do not repeat the introduction."
+      "next_action": "Keep any continuation in the existing conversation. Do not repeat the introduction or disclose correspondence.",
+      "followup": {
+        "sent_at": "2026-11-22T15:45:04Z",
+        "status": "sent",
+        "verified_on": "2026-12-16",
+        "note": "Sent status confirmed; the correspondence is not archived in this public repository."
+      },
+      "responses": [
+        {
+          "received_date": "2026-11-20",
+          "channel": "professional email"
+        },
+        {
+          "received_date": "2026-11-24",
+          "channel": "professional email"
+        }
+      ]
     },
     {
       "name": "Glia",
@@ -1405,7 +1421,7 @@
     {
       "name": "OpenRazer / Luca Weiss",
       "channel": "email",
-      "status": "sent_and_read_back",
+      "status": "substantive_response_received",
       "recipient": "github@lucaweiss.eu",
       "subject": "OpenRazer device pages on OpenDeviceDB",
       "sent_at": "2026-11-04T22:13:23.000Z",
@@ -1413,7 +1429,7 @@
       "outgoing_text_verified": true,
       "contact_source": "https://github.com/z3ntu",
       "project_source": "https://github.com/openrazer/openrazer/tree/477f4d6d3ab7e9deb6310d5bd3742560c5cbe80d",
-      "next_action": "Owner review of the existing-thread follow-up draft; not sent. No repeat introduction or hardware-validation claim.",
+      "next_action": "No repeat introduction. Retain source-qualified catalogue claims; no hardware validation or endorsement.",
       "catalogue_changes": [
         {
           "url": "https://github.com/opendevicedb/opendevicedb/pull/45",
@@ -1421,11 +1437,20 @@
           "merged_at": "2026-11-10T20:19:00Z"
         }
       ],
-      "prepared_followup": {
-        "date": "2026-11-16",
-        "status": "draft_prepared_not_sent",
-        "summary": "Update in the existing thread about the published v3.12.4 importer: 230 source records, 125 new devices and 105 enriched records. Draft independently read back in Gmail; private account evidence retained outside this repository."
-      }
+      "followup": {
+        "sent_at": "2026-11-16T02:52:48Z",
+        "status": "sent_and_read_back",
+        "message": "messages/2026-11-16/openrazer-live-index.md",
+        "verified_on": "2026-12-16",
+        "outgoing_text_verified": true
+      },
+      "responses": [
+        {
+          "received_date": "2026-11-24",
+          "channel": "professional email",
+          "summary": "Human reply received in the existing thread. No hardware validation or endorsement is inferred."
+        }
+      ]
     },
     {
       "name": "Solaar / Peter F. Patel-Schneider",
@@ -1464,7 +1489,7 @@
       "outgoing_text_verified": true,
       "contact_source": "https://phyphox.org/contact/",
       "project_source": "https://github.com/phyphox/phyphox-android/tree/45fa55a0727653ccce439b86acb69c00cf435436",
-      "next_action": "Owner review of the existing-thread draft; not sent. Verify canonical model selection and reuse terms before any import. No duplicate contact.",
+      "next_action": "Check exact model-link behavior and reuse terms before any import. No repeat email or hardware claim.",
       "responses": [
         {
           "received_date": "2026-11-06",
@@ -1473,10 +1498,12 @@
           "public_reference": "https://phyphox.org/sensordb/"
         }
       ],
-      "prepared_followup": {
-        "date": "2026-11-16",
-        "status": "draft_prepared_not_sent",
-        "summary": "Thank-you and a proposed source-link-first approach; independently read back in Gmail. No import or phone test."
+      "followup": {
+        "sent_at": "2026-11-16T02:53:20Z",
+        "status": "sent_and_read_back",
+        "message": "messages/2026-11-16/phyphox-followup.md",
+        "verified_on": "2026-12-16",
+        "outgoing_text_verified": true
       }
     },
     {
@@ -2076,7 +2103,7 @@
       "source": "https://github.com/openrazer/openrazer/blob/477f4d6d3ab7e9deb6310d5bd3742560c5cbe80d/README.md",
       "community_url": "https://openrazer.github.io/",
       "status": "published_maintainer_contact_emailed",
-      "next_action": "Importer merged in PR 45 and published. Existing-thread update prepared in Gmail on November 16, not sent. No additional channel or hardware test.",
+      "next_action": "Importer merged in PR 45 and published. Follow-up sent November 16; human reply received November 24. No additional channel or hardware test.",
       "contact_source": "https://github.com/z3ntu"
     },
     {
@@ -2366,8 +2393,8 @@
   ],
   "manual_posting_guide": "manual-posting.md",
   "last_scoped_check": {
-    "date": "2026-11-16",
-    "scope": "Six active GitHub discussions, three pending external listing PRs, liquidctl draft PR 943, and targeted phyphox/OpenRazer email threads. Other contacts were not re-verified; last_verified_at remains the earlier broad check."
+    "date": "2026-12-16",
+    "scope": "Targeted check of the OpenRazer, phyphox and Open Source Imaging Initiative email threads. Three sends confirmed; November 24 replies in OpenRazer and Open Source Imaging Initiative. No current claim about other contacts or listings; last_verified_at retains its earlier broad scope."
   },
   "maintenance_actions": [
     {

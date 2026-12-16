@@ -19,7 +19,7 @@ An email marked sent is not proof of delivery or adoption. A moderation hold is 
 | [Open Healthware / OSHWA](messages/2026-11-04/open-healthware-oshwa.md) | email | `sent` | [contact source](https://oshwa.org/resources/open-healthware-education-guide/) |
 | [Openwater](messages/2026-11-04/openwater.md) | email | `sent` | [contact source](https://openwaterhealth.github.io/openwater-community/) |
 | [OpenBCI](messages/2026-11-04/openbci.md) | email | `sent` | [contact source](https://docs.openbci.com/FAQ/GenFAQ/) |
-| [Open Source Imaging Initiative](messages/2026-11-04/open-source-imaging-initiative.md) | email | `sent` | [contact source](https://www.opensourceimaging.org/2016/05/01/about/) |
+| [Open Source Imaging Initiative](messages/2026-11-04/open-source-imaging-initiative.md) | email | `substantive_response_received`; follow-up sent November 22 | [contact source](https://www.opensourceimaging.org/2016/05/01/about/) |
 | [Glia](messages/2026-11-04/glia.md) | email | `automatic_acknowledgement` | [contact source](https://glia.org/pages/contact) |
 | [Open Source Medical Supplies](messages/2026-11-04/open-source-medical-supplies.md) | email | `sent` | [contact source](https://opensourcemedicalsupplies.org/about/contact/) |
 | Luc Jonveaux / un0rick | private email | `private_response_received` | Private correspondence |
@@ -107,10 +107,10 @@ An email marked sent is not proof of delivery or adoption. A moderation hold is 
 | [INDI astronomy instrumentation](messages/2026-11-04/indi.md) | GitHub Show and tell | `published_and_read_back` | [public presentation](https://github.com/indilib/indi/discussions/2522) |
 | [Hamlib](messages/2026-11-04/hamlib.md) | GitHub Show and tell | `published_and_read_back` | [public presentation](https://github.com/Hamlib/Hamlib/discussions/2310) |
 | [Petoi / OpenCat](messages/2026-11-04/petoi-opencat.md) | email | `sent_and_read_back`; delivery unconfirmed | [official partnership route](https://www.petoi.com/pages/partnership) |
-| [OpenRazer / Luca Weiss](messages/2026-11-04/openrazer-luca.md) | email | `sent_and_read_back`; delivery unconfirmed | [published contributor contact](https://github.com/z3ntu) |
+| [OpenRazer / Luca Weiss](messages/2026-11-04/openrazer-luca.md) | email | `substantive_response_received`; follow-up sent November 16 | [published contributor contact](https://github.com/z3ntu) |
 | [Solaar / Peter F. Patel-Schneider](messages/2026-11-04/solaar-peter.md) | email | `sent_and_read_back`; delivery unconfirmed | [published contributor contact](https://github.com/pfps) |
 | [Bitcraze / Crazyflie](messages/2026-11-04/bitcraze-crazyflie.md) | GitHub Show and tell | `published_and_read_back` | [public presentation](https://github.com/orgs/bitcraze/discussions/2258) |
-| [phyphox](messages/2026-11-04/phyphox.md) | email | `sent_and_read_back`; delivery unconfirmed | [official general contact](https://phyphox.org/contact/) |
+| [phyphox](messages/2026-11-04/phyphox.md) | email | `substantive_response_received`; follow-up sent November 16 | [official general contact](https://phyphox.org/contact/) |
 | [IronOS](messages/2026-11-04/ironos.md) | GitHub Show and tell | `published_and_read_back` | [public presentation](https://github.com/Ralim/IronOS/discussions/2257) |
 | [openFPGALoader / Gwenhael Goavec-Merou](messages/2026-11-04/openfpgaloader-gwenhael.md) | email | `sent_and_read_back`; delivery unconfirmed | [published author contact](https://github.com/trabucayre) |
 | [COLMAP](messages/2026-11-04/colmap.md) | GitHub Show and tell | `published_and_read_back` | [public presentation](https://github.com/colmap/colmap/discussions/4964) |
@@ -144,11 +144,18 @@ Substantive responses (all five answered on 2026-11-10, see `messages/2026-11-10
 
 Catalogue corrections from this campaign are now merged and live: PRs 21, 24, 25, 27, 28 and 29, and PR 32 for issues 20 and 23. [Awesome IoT and Hardware Security](https://github.com/kayranfatih/awesome-iot-and-hardware-security/pull/2) merged the listing on 2026-11-05. The Awesome MCP Servers, Awesome Connected Things Security and FKIE listing PRs and liquidctl draft PR 943 remain open without review.
 
+## Scoped update 2026-12-16
+
+- [OpenRazer follow-up](messages/2026-11-16/openrazer-live-index.md): sent November 16; human reply received November 24. This does not establish hardware testing or upstream endorsement.
+- [phyphox follow-up](messages/2026-11-16/phyphox-followup.md): sent November 16. The recorded November 6 feedback preceded that follow-up; no later reply was found in the checked thread.
+- Open Source Imaging Initiative: replies received November 20, follow-up sent November 22, and replies received November 24. The exchange remains private; no integration or hardware validation is claimed.
+- This check covered these three threads only. No emails were sent or resent.
+
 ## Scoped update 2026-11-16
 
 - [PyMeasure replied on November 12](https://github.com/pymeasure/pymeasure/discussions/1587#discussioncomment-19573501): keep series names and distinguish protocol tests from device-test files whose execution/results are unknown. This informs a future importer; none is implemented yet.
-- phyphox supplied professional feedback about model-specific references and variant markers. A thank-you draft is prepared in the existing email thread, but not sent. Public source: [sensor database](https://phyphox.org/sensordb/). No data import or phone test.
-- OpenRazer's importer is published: 230 source records, 125 new devices and 105 enriched records. An existing-thread update is prepared in Gmail, but not sent. [Published news](https://opendevicedb.org/news/2026-11-10-mice-tablets-razer/).
+- phyphox supplied professional feedback about model-specific references and variant markers. The [thank-you](messages/2026-11-16/phyphox-followup.md) was sent that day. Public source: [sensor database](https://phyphox.org/sensordb/). No data import or phone test.
+- OpenRazer's importer is published: 230 source records, 125 new devices and 105 enriched records. The [existing-thread update](messages/2026-11-16/openrazer-live-index.md) was sent that day. [Published news](https://opendevicedb.org/news/2026-11-10-mice-tablets-razer/).
 - [QCoDeS PR 41](https://github.com/opendevicedb/opendevicedb/pull/41) has its merge conflicts resolved, 171 importer tests passed and CI passed. It remains a draft awaiting upstream scope clarification: 119 proposed records, 118 new devices and one existing record enriched.
 - The three pending listing PRs remain open without submitted reviews. liquidctl PR 943 remains a draft without submitted reviews. No repeat nudge, held-message resend or contact with excluded communities.
 - [PR 48](https://github.com/opendevicedb/opendevicedb/pull/48) fixes request matching by shared chipsets or ambiguous identifiers. The [automatic correction on Alcatel request 47](https://github.com/opendevicedb/opendevicedb/issues/47#issuecomment-6905679343) is published and read back; the request stays open. It establishes no Linux compatibility for that model.
