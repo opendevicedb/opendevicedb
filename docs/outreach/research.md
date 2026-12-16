@@ -1,12 +1,8 @@
 # Community and contributor research
 
-## Targeted correspondence reconciliation — 2026-11-22
+## Targeted outreach reconciliation — 2026-12-16
 
-A personal-mail search for OpenDeviceDB replies after November16 found substantive Open Source Imaging Initiative replies dated November20. The existing conversation was read before preparing a reply; a draft was then saved and read back, and remains unsent for owner review. Private message contents, proposed device details, account identifiers and any future captures are excluded from this public journal. The public project reference remains [Open Source Imaging Initiative](https://www.opensourceimaging.org/2016/05/01/about/). No new investigation, integration, data upload or hardware validation is implied.
-
-Direct sent-mail readback also established that the OpenRazer and phyphox follow-ups recorded as drafts on November16 were actually sent that day. Their outgoing text is archived in [OpenRazer](messages/2026-11-16/openrazer-live-index.md) and [phyphox](messages/2026-11-16/phyphox-followup.md), with quoted incoming mail removed. The register now follows that evidence; no repeat email was sent. The private collaborator thread has continued since the old campaign baseline, so that baseline is not a current account of the whole exchange. No new personal reply was sent in this check.
-
-This pass does not recheck every public discussion, pending listing, excluded community or source license. It preserves existing no-contact and moderation restrictions rather than interpreting an old timestamp as permission to retry.
+The [register](README.md#scoped-update-2026-12-16) distinguishes the two November 16 sends, the November 22 send, and the replies actually observed. No new outreach was sent. Only the previously prepared outgoing OpenRazer and phyphox archives are published here, without incoming quotes. The Open Source Imaging Initiative thread is recorded by date and status only; its contents and participants’ details stay private.
 
 ## Five source imports implemented — 2026-11-16
 
@@ -24,9 +20,9 @@ Read the existing journal and outgoing archives before checking six active discu
 
 [BenediktBurger's response](https://github.com/pymeasure/pymeasure/discussions/1587#discussioncomment-19573501) recommends keeping series names because naming is inconsistent. Connection settings can vary while instrument commands generally remain common. Protocol tests check exchanges; `_with_devices` tests are intended for instruments, but their presence does not establish execution or successful hardware validation. Keep these qualifications in any future importer. No new importer or public reply was made during this check.
 
-Targeted professional-email review found phyphox feedback on model links and divergent submissions. Public reference: [sensor database](https://phyphox.org/sensordb/). A normal HTTP read of the supplied model URL succeeded, but the static response did not establish model selection; canonical parameter behavior and reuse terms still need checking before an import. Android-reported properties, measured values and sample limits remain distinct. A thank-you draft is saved and independently read back in the existing thread, not sent. Private correspondence and mailbox identifiers remain outside this repository.
+Targeted professional-email review found phyphox feedback on model links and divergent submissions. Public reference: [sensor database](https://phyphox.org/sensordb/). A normal HTTP read of the supplied model URL succeeded, but the static response did not establish model selection; canonical parameter behavior and reuse terms still need checking before an import. Android-reported properties, measured values and sample limits remain distinct. The [thank-you](messages/2026-11-16/phyphox-followup.md) was sent on November 16, as confirmed by sent-mail verification. Private correspondence and mailbox identifiers remain outside this repository.
 
-OpenRazer now has a concrete published importer rather than only the original proposal: [230 records from v3.12.4](https://opendevicedb.org/news/2026-11-10-mice-tablets-razer/), adding 125 new devices and enriching 105 existing ones. The [Viper Ultimate page](https://opendevicedb.org/devices/razer/viper-ultimate/) returned HTTP 200. An update to the original professional-email thread is drafted and read back, not sent. No duplicate introduction or hardware-test claim.
+OpenRazer now has a concrete published importer rather than only the original proposal: [230 records from v3.12.4](https://opendevicedb.org/news/2026-11-10-mice-tablets-razer/), adding 125 new devices and enriching 105 existing ones. The [Viper Ultimate page](https://opendevicedb.org/devices/razer/viper-ultimate/) returned HTTP 200. The [follow-up in the original thread](messages/2026-11-16/openrazer-live-index.md) was sent on November 16, as confirmed by sent-mail verification. No duplicate introduction or hardware-test claim.
 
 Re-read [Awesome MCP Servers PR 16737](https://github.com/punkpeye/awesome-mcp-servers/pull/16737), [Connected Things Security PR 54](https://github.com/V33RU/awesome-connected-things-sec/pull/54), [FKIE PR 41](https://github.com/fkie-cad/awesome-embedded-and-iot-security/pull/41) and [liquidctl PR 943](https://github.com/liquidctl/liquidctl/pull/943). All remain open with no submitted reviews returned; liquidctl remains a draft. No repeated reminders or new listing proposals. Existing held messages and community exclusions remain in force.
 
@@ -853,3 +849,10 @@ The large Spatial Capture README sections already reviewed explicitly leave cont
 - tm_devices (Tektronix, Apache-2.0): `SupportedModels` enum, 110 models mapped to drivers; some values are families (`AFG3K`, `MSO5`).
 - pyLabLib (GPL-3.0): hand-written device list naming tested models ("Tested with TDS2002B…"); mostly prose.
 - InstrumentKit (AGPL-3.0): 91 modules; last release v1.0.0b2 (2025-02); lowest priority.
+
+## Incoming public feedback checked December 7, 2026
+
+- [PyMeasure, November 29](https://github.com/pymeasure/pymeasure/discussions/1587#discussioncomment-20010314). Marc found firmware-oriented fields confusing for instrument libraries and suggested distinguishing replacement firmware, OS drivers and software drivers, with type-specific page content.
+- [Macro-Video S300, November 29](https://github.com/opendevicedb/opendevicedb/issues/10#issuecomment-7259497201). An owner with the same board asks how the newer firmware was obtained and whether a hardware NVR shows both lenses over stock RTSP. Both questions need device-specific evidence.
+- [CloudCutter, December 4](https://github.com/tuya-cloudcutter/tuya-cloudcutter/discussions/931#discussioncomment-20137135). A reader expressed interest. No test or contribution reported.
+- [Meshtastic, November 17](https://github.com/meshtastic/firmware/discussions/12301#discussioncomment-19683351). A reader offered to explore model and hardware-revision coverage. No subsequent results in the thread at this check.

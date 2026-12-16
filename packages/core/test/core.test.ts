@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { slugify, makeId, mergeRecords, search, toIndexEntry, lookup, effectiveStatus, validate, type DeviceRecord } from "../src/index.ts";
+import { slugify, makeId, mergeRecords, loadAll, loadSnapshots, search, toIndexEntry, lookup, effectiveStatus, validate, type DeviceRecord } from "../src/index.ts";
 
 const r = (o: Partial<DeviceRecord>): DeviceRecord => ({ id: "a/b", vendor: "A", model: "B", category: "other", status: "unknown", updated: "2026-01-01", ...o });
 
@@ -62,4 +62,20 @@ test("search and lookup", () => {
   assert.equal(lookup(recs, { fcc_id: "ss3-neo2" })!.id, "dji/neo-2");
   assert.equal(lookup(recs, { vendor: "DJI", model: "Neo 2" })!.id, "dji/neo-2");
   assert.equal(lookup(recs, { vendor: "Acme", model: "Zzz" }), null);
+});
+
+
+test("published WOOX R5024 distinguishes a board-specific report from legacy setup guidance", () => {
+  const snapshot = loadSnapshots().find((s) => s.records.some((r) => r.id === "woox/r5024"));
+  assert.ok(snapshot);
+  const rec = loadAll().find((r) => r.id === "woox/r5024");
+  assert.ok(rec);
+  assert.deepEqual(validate(rec), []);
+  assert.ok(rec.provenance?.sources?.includes("tasmota"));
+  assert.equal(rec.projects?.find((p) => p.name === "Tasmota")?.url, "https://github.com/arendst/Tasmota");
+  assert.ok(!rec.install?.some((route) => route.method === "ota-exploit"));
+  assert.match(rec.summary!, /SZ-CL02-5000C1/);
+  assert.match(rec.summary!, /compatibility with other revisions are unknown/);
+  assert.match(rec.summary!, /Mains-powered/);
+  assert.equal(rec.verification?.[0]?.method, "manual");
 });

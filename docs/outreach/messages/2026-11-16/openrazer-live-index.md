@@ -3,7 +3,7 @@
 - Sent: 2026-11-16T02:52:48Z
 - Channel: professional email, existing thread
 - Verification: sent-mail readback on 2026-11-22 confirmed the stored outgoing body and recipient. The November 16 journal still described a draft.
-- Status: sent and read back; delivery and a subsequent reply are not established.
+- Status: sent and read back. A human reply was received on 2026-11-24.
 - Public reference: https://opendevicedb.org/devices/razer/viper-ultimate/
 
 Only our outgoing message is archived below; quoted incoming correspondence is excluded.

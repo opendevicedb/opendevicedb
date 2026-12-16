@@ -9,31 +9,52 @@ on:
         description: "Importer to run (npm run import -- <source>), or all"
         required: true
         default: chdk
-permissions:
-  contents: write
+permissions: {}
 concurrency:
   group: import-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   import:
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with: { node-version: 24, cache: npm }
       - run: npm ci
+      - name: Record the current catalogue IDs
+        run: node scripts/import-news.ts before "$RUNNER_TEMP/opendevicedb-before.json"
       - name: Import
         env:
           SOURCE: ${{ inputs.source || 'chdk' }}
           GITHUB_TOKEN: ${{ github.token }}
         run: npm run import -- "$SOURCE"
       - run: npm run validate
-      - name: Commit the snapshot
+      - name: Write news if new devices were added
+        run: node scripts/import-news.ts publish "$RUNNER_TEMP/opendevicedb-before.json" "$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+      - name: Commit catalogue and news
+        id: commit
         env:
           SOURCE: ${{ inputs.source || 'chdk' }}
         run: |
-          git add data/imported
+          git add data/imported news
           if git diff --cached --quiet; then echo "No change"; exit 0; fi
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -q -m "Import: refresh $SOURCE"
           git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: import
+    if: github.ref == 'refs/heads/main' && needs.import.outputs.changed == 'true'
+    permissions:
+      contents: read
+      issues: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml
+    with:
+      checkout_ref: main

@@ -65,19 +65,23 @@
       "message": "messages/2026-11-04/open-source-imaging-initiative.md",
       "contact_source": "https://www.opensourceimaging.org/2016/05/01/about/",
       "outgoing_text_verified": true,
-      "next_action": "Owner review of the existing-thread reply before sending; no duplicate introduction or separate approach to copied participants.",
+      "next_action": "Keep any continuation in the existing conversation. Do not repeat the introduction or disclose correspondence.",
+      "followup": {
+        "sent_at": "2026-11-22T15:45:04Z",
+        "status": "sent",
+        "verified_on": "2026-12-16",
+        "note": "Sent status confirmed; the correspondence is not archived in this public repository."
+      },
       "responses": [
         {
           "received_date": "2026-11-20",
-          "channel": "professional email",
-          "summary": "Substantive replies and a community introduction received. Private correspondence and the proposed device investigation remain outside the public journal; no implemented integration or hardware validation."
+          "channel": "professional email"
+        },
+        {
+          "received_date": "2026-11-24",
+          "channel": "professional email"
         }
-      ],
-      "prepared_followup": {
-        "date": "2026-11-22",
-        "status": "draft_prepared_not_sent",
-        "summary": "A reply in the existing thread was drafted and read back, distinguishing catalogue discovery from protocol investigation. Held for owner review; no captures received or published."
-      }
+      ]
     },
     {
       "name": "Glia",
@@ -597,8 +601,24 @@
       "url": "https://github.com/tuya-cloudcutter/tuya-cloudcutter/discussions/931",
       "published_at": "2026-11-04T16:31:28Z",
       "message": "messages/2026-11-04/tuya-cloudcutter.md",
-      "next_action": "Await a substantive response in the existing discussion; do not repeat the introduction. Imported profiles are not hardware tests.",
-      "outgoing_text_verified": true
+      "next_action": "Await any model-label search feedback in the thread.",
+      "outgoing_text_verified": true,
+      "responses": [
+        {
+          "url": "https://github.com/tuya-cloudcutter/tuya-cloudcutter/discussions/931#discussioncomment-20137135",
+          "by": "jomesili",
+          "received_at": "2026-12-04T12:51:27Z",
+          "summary": "Expressed interest; no model search or hardware result reported."
+        }
+      ],
+      "followups": [
+        {
+          "url": "https://github.com/tuya-cloudcutter/tuya-cloudcutter/discussions/931#discussioncomment-20194759",
+          "published_at": "2026-12-07T03:19:18Z",
+          "message": "messages/2026-12-07/cloudcutter-model-search.md",
+          "outgoing_text_verified": true
+        }
+      ]
     },
     {
       "name": "Fujihack",
@@ -663,7 +683,7 @@
       "published_at": "2026-11-04T17:04:55Z",
       "message": "messages/2026-11-04/pymeasure.md",
       "outgoing_text_verified": true,
-      "next_action": "Use the November 12 clarification when designing an importer: preserve series scope and interface qualifiers, and do not equate device-test files with hardware validation. No importer implemented and no further reply sent in this check.",
+      "next_action": "Consider a software-level type and driver-specific layout. Await this thread.",
       "responses": [
         {
           "url": "https://github.com/pymeasure/pymeasure/discussions/1587#discussioncomment-19415411",
@@ -676,6 +696,12 @@
           "by": "BenediktBurger",
           "received_at": "2026-11-12T19:56:45Z",
           "summary": "Keep series names: driver naming is inconsistent. Connection types generally share commands, with interface-specific settings where needed. Repository protocol tests verify byte/string exchanges; files suffixed _with_devices are intended for real instruments, but maintainers cannot establish whether they were run or their results."
+        },
+        {
+          "url": "https://github.com/pymeasure/pymeasure/discussions/1587#discussioncomment-20010314",
+          "by": "mvanriet",
+          "received_at": "2026-11-29T22:11:15Z",
+          "summary": "Suggests different page content for firmware, OS drivers and software drivers."
         }
       ],
       "followups": [
@@ -689,6 +715,12 @@
           "url": "https://github.com/pymeasure/pymeasure/discussions/1587#discussioncomment-19518744",
           "published_at": "2026-11-10T12:42:36Z",
           "message": "messages/2026-11-10/pymeasure-sample.md",
+          "outgoing_text_verified": true
+        },
+        {
+          "url": "https://github.com/pymeasure/pymeasure/discussions/1587#discussioncomment-20194734",
+          "published_at": "2026-12-07T03:17:07Z",
+          "message": "messages/2026-12-07/pymeasure-record-types.md",
           "outgoing_text_verified": true
         }
       ]
@@ -1389,7 +1421,7 @@
     {
       "name": "OpenRazer / Luca Weiss",
       "channel": "email",
-      "status": "sent_and_read_back",
+      "status": "substantive_response_received",
       "recipient": "github@lucaweiss.eu",
       "subject": "OpenRazer device pages on OpenDeviceDB",
       "sent_at": "2026-11-04T22:13:23.000Z",
@@ -1397,7 +1429,7 @@
       "outgoing_text_verified": true,
       "contact_source": "https://github.com/z3ntu",
       "project_source": "https://github.com/openrazer/openrazer/tree/477f4d6d3ab7e9deb6310d5bd3742560c5cbe80d",
-      "next_action": "Await the existing conversation; no repeat introduction or hardware-validation claim.",
+      "next_action": "No repeat introduction. Retain source-qualified catalogue claims; no hardware validation or endorsement.",
       "catalogue_changes": [
         {
           "url": "https://github.com/opendevicedb/opendevicedb/pull/45",
@@ -1409,10 +1441,16 @@
         "sent_at": "2026-11-16T02:52:48Z",
         "status": "sent_and_read_back",
         "message": "messages/2026-11-16/openrazer-live-index.md",
-        "verified_on": "2026-11-22",
-        "outgoing_text_verified": true,
-        "note": "The previous journal described an unsent draft; current sent-mail evidence confirms the follow-up was sent. This check did not resend it."
-      }
+        "verified_on": "2026-12-16",
+        "outgoing_text_verified": true
+      },
+      "responses": [
+        {
+          "received_date": "2026-11-24",
+          "channel": "professional email",
+          "summary": "Human reply received in the existing thread. No hardware validation or endorsement is inferred."
+        }
+      ]
     },
     {
       "name": "Solaar / Peter F. Patel-Schneider",
@@ -1451,7 +1489,7 @@
       "outgoing_text_verified": true,
       "contact_source": "https://phyphox.org/contact/",
       "project_source": "https://github.com/phyphox/phyphox-android/tree/45fa55a0727653ccce439b86acb69c00cf435436",
-      "next_action": "Await the existing conversation. Verify exact model-link behavior and reuse terms before any import; no new phone test or duplicate email.",
+      "next_action": "Check exact model-link behavior and reuse terms before any import. No repeat email or hardware claim.",
       "responses": [
         {
           "received_date": "2026-11-06",
@@ -1464,9 +1502,8 @@
         "sent_at": "2026-11-16T02:53:20Z",
         "status": "sent_and_read_back",
         "message": "messages/2026-11-16/phyphox-followup.md",
-        "verified_on": "2026-11-22",
-        "outgoing_text_verified": true,
-        "note": "The previous journal described an unsent draft; current sent-mail evidence confirms the follow-up was sent. This check did not resend it."
+        "verified_on": "2026-12-16",
+        "outgoing_text_verified": true
       }
     },
     {
@@ -1533,6 +1570,19 @@
       "proposal_url": "https://github.com/opendevicedb/opendevicedb/pull/41",
       "proposal_status": "draft_open_unmerged",
       "next_action": "Await corrections on the sample (Agilent/Keysight duplicate classes, series driver model lists, DP8xx(A) models) before merging draft PR 41. QCoDeS-contrib not imported. No hardware test; no duplicate introduction."
+    },
+    {
+      "name": "Sony Alpha Rumors",
+      "channel": "email",
+      "status": "sent",
+      "recipient": "sonyalpharumors@gmail.com",
+      "subject": "Tip: a maintained list of which Sony cameras can run custom firmware and apps",
+      "sent_at": "2026-11-27",
+      "message": "messages/2026-11-27/sony-alpha-rumors.md",
+      "outgoing_text_verified": true,
+      "contact_source": "https://www.sonyalpharumors.com/contact/",
+      "project_source": "https://opendevicedb.org/cameras/?brand=Sony",
+      "next_action": "Await a reply; no duplicate send. Nikon Rumors (https://nikonrumors.com/tips/) and 43addict (https://43addict.com/contact-us/) take tips by web form only, to be submitted by the owner and logged then; PetaPixel contact channel not yet verified."
     }
   ],
   "earlier_public_threads_and_contributor_followups": [
@@ -2053,7 +2103,7 @@
       "source": "https://github.com/openrazer/openrazer/blob/477f4d6d3ab7e9deb6310d5bd3742560c5cbe80d/README.md",
       "community_url": "https://openrazer.github.io/",
       "status": "published_maintainer_contact_emailed",
-      "next_action": "Importer merged in PR 45 and published. Existing-thread update prepared in Gmail on November 16, not sent. No additional channel or hardware test.",
+      "next_action": "Importer merged in PR 45 and published. Follow-up sent November 16; human reply received November 24. No additional channel or hardware test.",
       "contact_source": "https://github.com/z3ntu"
     },
     {
@@ -2343,8 +2393,8 @@
   ],
   "manual_posting_guide": "manual-posting.md",
   "last_scoped_check": {
-    "date": "2026-11-22",
-    "scope": "Targeted personal-mail search for OpenDeviceDB replies after November16 and readback of the OSII, private collaborator, OpenRazer and phyphox threads. OSII draft verified as unsent; two November16 follow-ups verified as sent. Other contacts and listings were not re-audited; last_verified_at retains its earlier broad scope."
+    "date": "2026-12-16",
+    "scope": "Targeted check of the OpenRazer, phyphox and Open Source Imaging Initiative email threads. Three sends confirmed; November 24 replies in OpenRazer and Open Source Imaging Initiative. No current claim about other contacts or listings; last_verified_at retains its earlier broad scope."
   },
   "maintenance_actions": [
     {
@@ -2354,6 +2404,14 @@
       "status": "published_and_read_back",
       "message": "messages/2026-11-16/alcatel-triage-correction.md",
       "next_action": "Request 47 remains open for exact-device evidence; no Linux compatibility established."
+    },
+    {
+      "date": "2026-12-07T03:18:16Z",
+      "channel": "GitHub device owner reply",
+      "url": "https://github.com/opendevicedb/opendevicedb/issues/10#issuecomment-7470655436",
+      "status": "published_and_read_back",
+      "message": "messages/2026-12-07/s300-owner.md",
+      "next_action": "Await any owner-reported hardware NVR result. Firmware distribution history remains unknown."
     }
   ]
 }

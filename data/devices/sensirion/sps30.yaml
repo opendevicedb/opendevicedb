@@ -1,0 +1,43 @@
+id: sensirion/sps30
+vendor: Sensirion
+model: SPS30
+category: sensor
+status: controllable
+summary: >-
+  Optical particulate matter sensor. Sensirion publishes separate embedded C drivers for its I²C and UART interfaces. Both include an example that starts measurement and reads particle data.
+interfaces:
+  - name: I²C sensor interface
+    transport: other
+    status: documented
+    confidence: high
+    spec: https://sensirion.com/products/catalog/SPS30
+  - name: UART sensor interface
+    transport: uart
+    status: documented
+    confidence: high
+    spec: https://sensirion.com/products/catalog/SPS30
+projects:
+  - name: embedded-i2c-sps30
+    kind: driver
+    license: BSD-3-Clause
+    official: true
+    url: https://github.com/Sensirion/embedded-i2c-sps30
+  - name: embedded-uart-sps30
+    kind: driver
+    license: BSD-3-Clause
+    official: true
+    url: https://github.com/Sensirion/embedded-uart-sps30
+verification:
+  - method: manual
+    by: OpenDeviceDB contributors with Codex
+    date: 2026-12-07
+    notes: Manufacturer documentation and driver examples reviewed. No independent hardware test.
+provenance:
+  ai_assisted: true
+  sources:
+    - https://sensirion.com/products/catalog/SPS30
+    - https://github.com/Sensirion/embedded-i2c-sps30/blob/2cae148fddea66b15e1725329a522ebc32860cb1/README.md
+    - https://github.com/Sensirion/embedded-i2c-sps30/blob/2cae148fddea66b15e1725329a522ebc32860cb1/example-usage/sps30_i2c_example_usage.c
+    - https://github.com/Sensirion/embedded-uart-sps30/blob/09ca4eca0ad0fc2c208ec50a70d68fe6c04d5234/README.md
+    - https://github.com/Sensirion/embedded-uart-sps30/blob/09ca4eca0ad0fc2c208ec50a70d68fe6c04d5234/example-usage/sps30_uart_example_usage.c
+updated: 2026-12-07

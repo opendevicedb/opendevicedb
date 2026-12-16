@@ -107,6 +107,9 @@ export function mergeRecords(a: DeviceRecord, b: DeviceRecord): DeviceRecord {
     ...a,
     aliases: [...new Set([...(a.aliases ?? []), ...(b.aliases ?? [])])],
     identifiers: mergeIdentifiers(a.identifiers, b.identifiers),
+    ...(a.zwave_js_configs || b.zwave_js_configs ? {
+      zwave_js_configs: uniqBy([...(a.zwave_js_configs ?? []), ...(b.zwave_js_configs ?? [])], (c) => JSON.stringify(c)),
+    } : {}),
     status: statusRank(a.status) >= statusRank(b.status) ? a.status : b.status,
     summary: a.summary ?? b.summary,
     interfaces: uniqBy([...(a.interfaces ?? []), ...(b.interfaces ?? [])], (i) => `${i.transport}:${i.name}`),
@@ -131,6 +134,17 @@ export function loadAll(root = REPO_ROOT): DeviceRecord[] {
   }
   for (const snap of loadSnapshots(root)) {
     for (const r of snap.records) byId.set(r.id, byId.has(r.id) ? mergeRecords(byId.get(r.id)!, r) : r);
+  }
+  // #71: the dated upstream template still advertises a legacy wireless route.
+  // Keep the source attribution and project metadata, but never offer that
+  // route as a setup option for this model, even after a snapshot refresh.
+  const r5024 = byId.get("woox/r5024");
+  if (r5024) {
+    r5024.install = (r5024.install ?? []).filter((route) => route.method !== "ota-exploit");
+    r5024.projects = (r5024.projects ?? []).map((project) =>
+      project.url === "https://templates.blakadder.com/woox_R5024.html"
+        ? { ...project, url: "https://github.com/arendst/Tasmota" }
+        : project);
   }
   return [...byId.values()].sort((x, y) => x.id.localeCompare(y.id));
 }
