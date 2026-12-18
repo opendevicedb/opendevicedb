@@ -12,35 +12,31 @@ import { fetchJson, githubFiles, githubRaw, mapLimit, type Source } from "../lib
 
 const REPO = "microsoft/Qcodes";
 const ROOT = "src/qcodes/instrument_drivers";
-const GUIDE = "https://microsoft.github.io/Qcodes/start/index.html";
-const DOCS = "https://microsoft.github.io/Qcodes/drivers_api/";
-
-/** Driver directory -> vendor display name and documentation page. */
-const VENDORS: Record<string, { vendor: string; docs?: string }> = {
-  agilent: { vendor: "Agilent", docs: "Agilent" },
-  AimTTi: { vendor: "Aim-TTi", docs: "AimTTi" },
-  AlazarTech: { vendor: "AlazarTech", docs: "AlazarTech" },
-  american_magnetics: { vendor: "American Magnetics", docs: "American_magnetics" },
-  basel: { vendor: "Basel Precision Instruments", docs: "Basel" },
+const VENDORS: Record<string, { vendor: string }> = {
+  agilent: { vendor: "Agilent" },
+  AimTTi: { vendor: "Aim-TTi" },
+  AlazarTech: { vendor: "AlazarTech" },
+  american_magnetics: { vendor: "American Magnetics" },
+  basel: { vendor: "Basel Precision Instruments" },
   CopperMountain: { vendor: "Copper Mountain" },
-  cryomagnetics: { vendor: "Cryomagnetics", docs: "CryoMagnetics" },
-  Galil: { vendor: "Galil", docs: "Galil" },
-  HP: { vendor: "HP", docs: "HP" },
-  ithaco: { vendor: "Ithaco", docs: "Ithaco" },
-  Keithley: { vendor: "Keithley", docs: "Keithley" },
-  Keysight: { vendor: "Keysight", docs: "Keysight" },
-  Lakeshore: { vendor: "Lake Shore", docs: "Lakeshore" },
-  Minicircuits: { vendor: "Mini-Circuits", docs: "Minicircuits" },
-  oxford: { vendor: "Oxford Instruments", docs: "Oxford" },
-  QDev: { vendor: "QDevil", docs: "QDev" },
-  QuantumDesign: { vendor: "Quantum Design", docs: "QuantumDesign" },
-  rigol: { vendor: "Rigol", docs: "Rigol" },
-  rohde_schwarz: { vendor: "Rohde & Schwarz", docs: "RohdeSchwarz" },
-  signal_hound: { vendor: "Signal Hound", docs: "SignalHound" },
-  stanford_research: { vendor: "Stanford Research Systems", docs: "SRS" },
-  tektronix: { vendor: "Tektronix", docs: "Tektronix" },
-  weinschel: { vendor: "Weinschel", docs: "Weinschel" },
-  yokogawa: { vendor: "Yokogawa", docs: "Yokogawa" },
+  cryomagnetics: { vendor: "Cryomagnetics" },
+  Galil: { vendor: "Galil" },
+  HP: { vendor: "HP" },
+  ithaco: { vendor: "Ithaco" },
+  Keithley: { vendor: "Keithley" },
+  Keysight: { vendor: "Keysight" },
+  Lakeshore: { vendor: "Lake Shore" },
+  Minicircuits: { vendor: "Mini-Circuits" },
+  oxford: { vendor: "Oxford Instruments" },
+  QDev: { vendor: "QDevil" },
+  QuantumDesign: { vendor: "Quantum Design" },
+  rigol: { vendor: "Rigol" },
+  rohde_schwarz: { vendor: "Rohde & Schwarz" },
+  signal_hound: { vendor: "Signal Hound" },
+  stanford_research: { vendor: "Stanford Research Systems" },
+  tektronix: { vendor: "Tektronix" },
+  weinschel: { vendor: "Weinschel" },
+  yokogawa: { vendor: "Yokogawa" },
 };
 
 /** [driver file under ROOT, class, model(s)]. Several models: the driver names each product. */
@@ -217,7 +213,65 @@ function canonicalVendor(d: Driver): string {
   return isRebrandedMultimeter(d) ? "Keysight" : d.vendor;
 }
 
-export function fromDrivers(items: Driver[], version: string, date = today()): DeviceRecord[] {
+interface SetupEvidence {
+  requiresPython?: string;
+  visaClasses?: ReadonlySet<string>;
+}
+
+export function packageVersion(tag: string): string {
+  if (!/^v?\d+\.\d+\.\d+$/.test(tag)) throw new Error(`qcodes: unexpected stable release tag ${tag}`);
+  return tag.replace(/^v/, "");
+}
+
+export function publishedPythonRequirement(tag: string, metadata: { info?: { version?: string; requires_python?: string } }): string {
+  const info = metadata.info;
+  if (info?.version !== packageVersion(tag) || !info.requires_python?.trim()) {
+    throw new Error(`qcodes ${tag}: missing matching Python requirement in PyPI metadata`);
+  }
+  return info.requires_python.trim();
+}
+
+const driverGuide = (d: Driver, version: string) => `https://github.com/${REPO}/blob/${version}/${ROOT}/${d.file}`;
+const driverKey = (d: Driver) => `${d.file}:${d.cls}`;
+
+/** Class evidence only: importing VISA or sharing a file with a VISA driver is not enough. */
+export function directVisaDrivers(items: Driver[], sources: ReadonlyMap<string, string>): ReadonlySet<string> {
+  const result = new Set<string>();
+  for (const d of items) {
+    const declarations = [...(sources.get(d.file) ?? "").matchAll(/^class\s+(\w+)\s*\(([^)]*)\)/gm)];
+    if (declarations.some(([, name, bases]) => name === d.cls && bases.split(",").some((base) => base.trim() === "VisaInstrument"))) {
+      result.add(driverKey(d));
+    }
+  }
+  return result;
+}
+
+// Reviewed against the exact upstream release. Do not copy these constraints to future tags.
+const V063_SETUP: Record<string, { extra?: string; notes: string }> = {
+  "Minicircuits/_minicircuits_rudat_13g_90.py:MiniCircuitsRudat13G90Usb": {
+    extra: "minicircuits-rudat",
+    notes: "This USB HID driver path requires Windows and pywinusb (included in the extra).",
+  },
+  "AlazarTech/ATS9360.py:AlazarTechATS9360": {
+    notes: "This driver uses the vendor ATS API. Its default library path points to ATSApi.dll on Windows; check the vendor SDK and the library path for your setup.",
+  },
+  "signal_hound/SignalHound_USB_SA124B.py:SignalHoundUSBSA124B": {
+    notes: "This driver uses the Signal Hound Spike API. Its default library path points to the Windows Spike installation's sa_api.dll; check the vendor software and library path for your setup.",
+  },
+};
+
+function setupNotes(driver: Driver, version: string, setup: SetupEvidence): string {
+  const pkgVersion = packageVersion(version);
+  const knownSetup = pkgVersion === "0.63.0" ? V063_SETUP[driverKey(driver)] : undefined;
+  const extra = knownSetup?.extra ? `[${knownSetup.extra}]` : "";
+  const python = setup.requiresPython ? `Use Python ${setup.requiresPython}. ` : "";
+  const connection = knownSetup?.notes ?? (setup.visaClasses?.has(driverKey(driver))
+    ? "Install a compatible VISA backend and use the instrument's VISA resource address."
+    : "Check the tagged driver for its connection arguments and any separate host dependencies.");
+  return `${python}Install this release with pip install "qcodes${extra}==${pkgVersion}". ${connection}`;
+}
+
+export function fromDrivers(items: Driver[], version: string, date = today(), setup: SetupEvidence = {}): DeviceRecord[] {
   const groups = new Map<string, Driver[]>();
   for (const d of items) {
     const id = makeId(canonicalVendor(d), d.model);
@@ -237,13 +291,13 @@ export function fromDrivers(items: Driver[], version: string, date = today()): D
       category: "test-instrument", status: "controllable",
       summary: `Remote control and data acquisition from Python with ${ordered.length === 1 ? `the QCoDeS ${d.cls} driver` : `the QCoDeS drivers ${ordered.map((o) => o.cls).join(" and ")}`} (${version}).${twins.length ? ` The same driver class also covers the ${twins.join(", ")}.` : ""} Available features depend on the driver, the instrument's options and firmware; this is not an OpenDeviceDB hardware test.`,
       projects: ordered.map((driver) => ({
-        name: `QCoDeS (${driver.cls})`, url: `https://github.com/${REPO}/blob/${version}/${ROOT}/${driver.file}`, kind: "driver" as const, license: "MIT",
-        freedom: { notes: "The open driver talks to the instrument's existing firmware over its remote interface (typically VISA: GPIB, USB, LAN or serial). It does not replace or establish the license of the instrument firmware." },
+        name: `QCoDeS (${driver.cls})`, url: driverGuide(driver, version), kind: "driver" as const, license: "MIT",
+        freedom: { notes: "The open driver uses the instrument's existing interface. It does not replace or establish the license of the instrument firmware." },
       })),
       install: ordered.map((driver) => ({
         project: `QCoDeS (${driver.cls})`, method: "host-software" as const,
-        guide: `${DOCS}${VENDORS[driver.dir].docs ?? "index"}.html`, difficulty: "medium" as const,
-        notes: "Install QCoDeS (pip install qcodes) and a VISA backend where the driver uses VISA, then instantiate the driver class with the instrument's resource address. Check the driver documentation for required instrument options and firmware.",
+        guide: driverGuide(driver, version), difficulty: "medium" as const,
+        notes: setupNotes(driver, version, setup),
       })),
       provenance: { sources: ["qcodes"] }, updated: date,
     } satisfies DeviceRecord;
@@ -257,7 +311,13 @@ const source: Source = {
     const version: string = release.tag_name;
     const items = drivers();
     const files = [...new Set(items.map((d) => d.file))];
-    const defined = new Map(await mapLimit(files, 6, async (f) => [f, pythonClasses(await githubRaw(REPO, version, `${ROOT}/${f}`))] as const));
+    const [metadata, entries] = await Promise.all([
+      fetchJson(`https://pypi.org/pypi/qcodes/${packageVersion(version)}/json`),
+      mapLimit(files, 6, async (f) => [f, await githubRaw(REPO, version, `${ROOT}/${f}`)] as const),
+    ]);
+    const sources = new Map(entries);
+    const defined = new Map(entries.map(([file, contents]) => [file, pythonClasses(contents)]));
+    const requiresPython = publishedPythonRequirement(version, metadata);
     const missing = items.filter((d) => !defined.get(d.file)!.includes(d.cls));
     if (missing.length) throw new Error(`qcodes ${version}: driver classes not found: ${missing.map((d) => `${d.file}:${d.cls}`).join(", ")}`);
     // Review report: instrument classes in driver files this table does not reference.
@@ -265,7 +325,7 @@ const source: Source = {
     const unreviewed = (await mapLimit(others, 6, async (p) => instrumentClasses(await githubRaw(REPO, version, p)).map((c) => `${p.slice(ROOT.length + 1)}:${c}`)))
       .flat().filter((c) => !EXCLUDED.has(c.split(":")[1]) && !known.has(c.split(":")[1]));
     if (unreviewed.length) console.error(`qcodes ${version}: unreviewed driver classes (not imported): ${unreviewed.join(", ")}`);
-    const records = fromDrivers(items, version);
+    const records = fromDrivers(items, version, today(), { requiresPython, visaClasses: directVisaDrivers(items, sources) });
     console.error(`qcodes ${version}: ${records.length} records from ${new Set(items.map((d) => d.cls)).size} driver classes`);
     return records;
   },
