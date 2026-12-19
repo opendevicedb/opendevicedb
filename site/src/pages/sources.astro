@@ -23,6 +23,7 @@ const fmt = (n: number) => n.toLocaleString("en");
       {list.map((s) => (
         <article class="card" id={s.source}>
           <h2 style="margin:0 0 8px; font-size:20px"><a href={s.url}>{s.name}</a></h2>
+          {s.source === "zwave-js" && <p><a href="/sources/zwave-js/">Browse Z-Wave JS device examples</a></p>}
           <p class="small muted mono" style="margin:0 0 16px">{s.url.replace(/^https?:\/\//, "")}</p>
           <dl class="facts">
             <dt>Records</dt><dd><a href={`/devices/?source=${encodeURIComponent(s.source)}`}>{fmt(sources.get(s.source)?.count ?? 0)}</a></dd>

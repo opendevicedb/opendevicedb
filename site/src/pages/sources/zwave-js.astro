@@ -1,0 +1,37 @@
+---
+import Base from "../../layouts/Base.astro";
+import { db, deviceUrl } from "../../lib/data.ts";
+
+const sourceId = "zwave-js";
+const { sources, byId } = db();
+const source = sources.get(sourceId);
+const examples = ["zooz/zen72", "fibaro/fgd-212", "aeotec/zw096"]
+  .flatMap((id) => {
+    const record = byId.get(id);
+    return record?.provenance.sources.includes(sourceId) ? [record] : [];
+  });
+---
+<Base title="Z-Wave JS" description="Browse Z-Wave JS device examples and see the source and date of OpenDeviceDB's snapshot.">
+  <div class="prose">
+    <p><a href="/sources/">All sources</a></p>
+    <h1>Z-Wave JS</h1>
+    <p class="lede">OpenDeviceDB indexes device configurations from the <a href={source?.url ?? "https://devices.zwave-js.io/"}>Z-Wave JS device database</a>. Z-Wave JS maintains the upstream configurations.</p>
+    {source && (
+      <dl class="facts">
+        <dt>Snapshot records</dt><dd data-source-count={source.count}>{source.count.toLocaleString("en")}</dd>
+        <dt>Source license</dt><dd>{source.license}</dd>
+        {source.fetched_at && <><dt>Fetched</dt><dd><time datetime={source.fetched_at}>{source.fetched_at.slice(0, 10)}</time></dd></>}
+      </dl>
+    )}
+    {examples.length > 0 && (
+      <section aria-labelledby="examples">
+        <h2 id="examples">Example devices</h2>
+        <p>Check the configuration details on each device page for applicable product IDs and firmware ranges. A listing is not a hardware test.</p>
+        <ul>
+          {examples.map((record) => <li><a href={deviceUrl(record.id)}>{record.vendor} {record.model}</a></li>)}
+        </ul>
+      </section>
+    )}
+    <p><a href="/devices/?source=zwave-js">Open the full filtered device directory</a> (JavaScript required).</p>
+  </div>
+</Base>
