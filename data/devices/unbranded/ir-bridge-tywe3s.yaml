@@ -76,8 +76,8 @@ verification:
       over the air. ESPHome 2026.11.3 was written over the labelled UART header, no solder joint
       opened. IR emitter and 38 kHz receiver exercised: NEC frames decoded from a remote control and
       frames sent; status LED (LED8) and case button respond. Home Assistant integration of the
-      ESPHome IR/RF proxy was not tested. Full 2 MB stock flash read taken before the write; restore
-      not tested."
+      ESPHome IR/RF proxy was tested later on the same unit (see above). Full 2 MB stock flash read
+      taken before the write; restore not tested."
 provenance:
   ai_assisted: true
   tools:
