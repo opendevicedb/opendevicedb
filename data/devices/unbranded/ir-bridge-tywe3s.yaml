@@ -51,9 +51,10 @@ install:
   - project: ESPHome
     method: serial
     guide: https://esphome.io/guides/physical_device_connection/
-    difficulty: medium
+    difficulty: hard
     tools:
       - esptool
+      - USB-serial adapter (3.3 V)
     opens_device: true
     mains_powered: false
     notes: "Opening is clips only, no screws and no soldering: once inside, a labelled through-hole
@@ -84,4 +85,4 @@ provenance:
     - esptool
     - ESPHome
     - tuya-convert
-updated: 2026-12-19
+updated: 2026-12-20
