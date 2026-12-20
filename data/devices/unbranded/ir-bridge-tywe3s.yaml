@@ -1,0 +1,88 @@
+id: unbranded/ir-bridge-tywe3s
+vendor: Unbranded
+model: WiFi IR bridge (TYWE3S module)
+aliases:
+  - Unbranded TYWE3S IR bridge
+  - TYWE3S IR bridge
+category: hub
+identifiers:
+  chips:
+    - ESP8266EX
+    - TYWE3S
+status: open-firmware
+summary: "Unbranded Wi-Fi infrared bridge built around a Tuya TYWE3S module: ESP8266EX with a 2 MB
+  GigaDevice GD25Q16 flash. The only readable markings are the module label (P/N: TYWE3S, Model:
+  179-S06-191108, Tuya as module vendor) and the PCB silkscreen (LED8, TP1/TP2/TP3/TP7, RX/TX test
+  points and the header pads 3V3, RST, TX, RX, IO0, IO2, GND); no model label or revision marking on
+  the finished bridge itself is confirmed. A labelled through-hole header gives UART access to the 2
+  MB flash without soldering. On the tested unit ESPHome exposes the IR emitter and the 38 kHz
+  receiver through the IR/RF proxy component; IR transmit and receive were exercised. The Home
+  Assistant integration was tested on the same unit with Home Assistant 2026.12.2: the Samsung
+  Infrared integration using the ESPHome emitter toggled a Samsung TV (the amplifier followed the TV
+  over HDMI-CEC), and pointing the TV's physical remote at the receiver updated the receiver entity
+  timestamp. The stock wireless update did not work on this unit. USB powered, no mains inside."
+interfaces:
+  - name: Infrared emitter and receiver
+    transport: other
+    status: documented
+    confidence: high
+    notes: Emitter is the ring of six infrared LEDs, switched through four transistors by GPIO14.
+      Receiver is the 38 kHz demodulator inside that ring, on GPIO5. Status LED (LED8) is GPIO4 and
+      the case button is GPIO13, active low with the internal pull-up. IR transmit and receive were
+      exercised on one tested unit; with Home Assistant 2026.12.2 the Samsung Infrared integration
+      sent commands through the emitter to a Samsung TV and the receiver timestamp updated from the
+      TV's physical remote.
+  - name: Programming header
+    transport: uart
+    status: documented
+    confidence: high
+    notes: Through-hole pads labelled 3V3, RST, TX, RX, IO0, IO2 and GND. The board keeps its USB
+      supply, so only GND, TX, RX and GPIO0 connect to the adapter, with a 1 kΩ resistor in series
+      on the adapter TX line.
+projects:
+  - name: ESPHome
+    url: https://esphome.io/components/ir_rf_proxy/
+    kind: firmware
+    license: GPL-3.0
+    freedom:
+      nonfree: []
+      cloud: none
+install:
+  - project: ESPHome
+    method: serial
+    guide: https://esphome.io/guides/physical_device_connection/
+    difficulty: hard
+    tools:
+      - esptool
+      - USB-serial adapter (3.3 V)
+    opens_device: true
+    mains_powered: false
+    notes: "Opening is clips only, no screws and no soldering: once inside, a labelled through-hole
+      header (3V3, RST, TX, RX, IO0, IO2, GND) takes jumper wires. The stock wireless update did not
+      work on this unit, so the serial header is the working route. A full 2 MB stock flash read was
+      taken before writing; restoring that read has not been tested."
+verification:
+  - method: manual
+    by: zx97
+    date: 2026-12-19
+    firmware: ESPHome 2026.11.3 / Home Assistant 2026.12.2
+    notes: Same tested unit. Home Assistant Samsung Infrared integration using the ESPHome IR/RF proxy
+      emitter toggled a Samsung TV; the amplifier followed the TV over HDMI-CEC. Pointing the TV's
+      physical remote at the receiver updated the receiver entity timestamp.
+  - method: manual
+    by: zx97
+    date: 2026-12-15
+    firmware: ESPHome 2026.11.3
+    notes: "Tested on one unit. The stock wireless update did not work on this unit, nothing was written
+      over the air. ESPHome 2026.11.3 was written over the labelled UART header, no solder joint
+      opened. IR emitter and 38 kHz receiver exercised: NEC frames decoded from a remote control and
+      frames sent; status LED (LED8) and case button respond. Home Assistant integration of the
+      ESPHome IR/RF proxy was tested later on the same unit (see above). Full 2 MB stock flash read
+      taken before the write; restore not tested."
+provenance:
+  ai_assisted: true
+  tools:
+    - esptool
+    - ESPHome
+    - tuya-convert
+updated: 2026-12-20
