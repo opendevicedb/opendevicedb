@@ -18,14 +18,14 @@ so that nobody — human or AI agent — redoes work that already exists.
   vendor cloud is still needed; the directory filters devices that work with no cloud.
 - **Agents**: query it through the MCP server (`packages/mcp`) before starting a
   reverse-engineering job, claim the device, publish findings when done.
-- **Existing databases** (47 today, 32,617 devices: OpenWrt, Zigbee2MQTT, Z-Wave JS, Tasmota, ESPHome,
+- **Existing databases** (48 today, 32,924 devices: OpenWrt, Zigbee2MQTT, Z-Wave JS, Tasmota, ESPHome,
   tuya-local, OpenRGB, libgphoto2, LineageOS, postmarketOS/Nura, coreboot, rtl_433,
   Gadgetbridge, Klipper, Marlin, Rockbox, Valetudo, thingino, tuya-cloudcutter, QMK, SANE,
   OpenPrinting, libwacom, Betaflight, EdgeTX, and for cameras CHDK, Magic Lantern, OpenMemories,
   pktriggercord, Fujihack and a reviewed list of community camera firmware mods (Nikon, OM System/Olympus,
   Sony), plus AsteroidOS watches, Network UPS Tools, sigrok measurement
   instruments, GP2040-CE controllers, libratbag mice, OpenTabletDriver tablets and OpenRazer
-  peripherals, Meshtastic radios, Armbian computers, CircuitPython boards, Ubuntu Touch
+  peripherals, Meshtastic radios, ExpressLRS receivers and transmitter modules, Armbian computers, CircuitPython boards, Ubuntu Touch
   and Droidian mobile Linux references…) are aggregated by importers
   (`packages/importers`), with a link back to each source.
 
