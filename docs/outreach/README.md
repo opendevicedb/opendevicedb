@@ -144,6 +144,13 @@ Substantive responses (all five answered on 2026-11-10, see `messages/2026-11-10
 
 Catalogue corrections from this campaign are now merged and live: PRs 21, 24, 25, 27, 28 and 29, and PR 32 for issues 20 and 23. [Awesome IoT and Hardware Security](https://github.com/kayranfatih/awesome-iot-and-hardware-security/pull/2) merged the listing on 2026-11-05. The Awesome MCP Servers, Awesome Connected Things Security and FKIE listing PRs and liquidctl draft PR 943 remain open without review.
 
+## Scoped update 2026-12-20
+
+- All 105 GitHub discussions, issues and pull requests referenced in `log.json` were re-read for activity after December 6. No new third-party reply was found in any OpenDeviceDB thread. The only later comments are our three December 7 replies (PyMeasure, S300 owner, CloudCutter).
+- The three listing PRs (Awesome MCP Servers, Awesome Connected Things Security, FKIE) remain open with no submitted review. liquidctl PR 943 remains a draft with no review or comment. No nudge was sent.
+- [Sony Alpha Rumors tip](messages/2026-11-27/sony-alpha-rumors.md): no reply observed. Other email threads were not checked in this pass.
+- No message was sent or published to an outside community. Maintainer reviews of contributor PRs [73](https://github.com/opendevicedb/opendevicedb/pull/73) and [75](https://github.com/opendevicedb/opendevicedb/pull/75) are in those PRs.
+
 ## Scoped update 2026-12-16
 
 - [OpenRazer follow-up](messages/2026-11-16/openrazer-live-index.md): sent November 16; human reply received November 24. This does not establish hardware testing or upstream endorsement.
