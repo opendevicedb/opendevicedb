@@ -56,6 +56,8 @@ test("ExpressLRS offers Wi-Fi only on ESP targets and never invents a route for 
   assert.equal(r9m.install![0].difficulty, "hard");
   // max_version is exclusive in the ExpressLRS Configurator: 4.0.0 is the first release without the target.
   assert.match(r9m.install![0].firmware_constraints!, /3\.0\.0 as the minimum version and removed this target in 4\.0\.0/);
+  const noMinimum = fromTargets({ frsky: { name: "Frsky", rx_900: { r9mm: { product_name: "FrSky R9MM 900MHz RX", platform: "stm32", firmware: "Frsky_RX_R9MM", upload_methods: ["stlink"], max_version: "4.0.0" } } } }, ref, date);
+  assert.match(noMinimum[0].install![0].firmware_constraints!, /Upstream removed this target in ExpressLRS 4\.0\.0\.$/);
   assert.equal(r9m.identifiers, undefined);
   assert.deepEqual(r9m.projects![0].freedom!.nonfree, undefined);
 });

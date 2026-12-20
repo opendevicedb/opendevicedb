@@ -162,7 +162,7 @@ export function selection(groupName: string, variants: { productName: string; ba
     const { productName, t } = variants[0];
     const versions = t.min_version
       ? ` Upstream lists ExpressLRS ${t.min_version} as the minimum version${t.max_version ? ` and removed this target in ${t.max_version}` : ""}.`
-      : "";
+      : t.max_version ? ` Upstream removed this target in ExpressLRS ${t.max_version}.` : "";
     return `In the ExpressLRS Configurator, select "${groupName}", then "${productName}".${versions}`;
   }
   const entries = variants.map(({ productName, band, t }) => `"${productName}" (${[band, versionNote(t)].filter(Boolean).join(", ")})`);
