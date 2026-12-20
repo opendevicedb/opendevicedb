@@ -8,7 +8,7 @@ identifiers:
     - ESP-12S
     - Si4432
     - NUC029
-status: partial-protocol
+status: controllable
 summary: The YET6956WFR V2.0 is a Wi-Fi-to-RF bridge built from an ESP-12S (ESP8266EX, 4 MB flash),
   a Nuvoton NUC029 Cortex-M0 (U7) and an Si4432 sub-GHz transceiver (U1, 30 MHz crystal). I read the
   complete 4 MB SPI flash through the exposed ESP-12S programming header and decoded both links from
@@ -19,7 +19,8 @@ summary: The YET6956WFR V2.0 is a Wi-Fi-to-RF bridge built from an ESP-12S (ESP8
   26258/26259 with the same CRC8 and command numbers, compatible with the Safemate app and the HA
   rf_converter integration. I compiled a cloud-free ESP8266 firmware that stores remotes, keys and
   timers in LittleFS, exposes a web UI/HTTP API and a Wi-Fi AP fallback, and forwards RF commands to
-  the unmodified NUC029; the binary is built but not yet flashed on hardware.
+  the unmodified NUC029. I flashed it on the tested unit. It joins Wi-Fi, answers HTTP/UDP, matches
+  and learns a physical CAME 433 MHz remote, and transmits CAME frames decoded by a Flipper Zero.
 vendor_support: active
 interfaces:
   - name: ESP-12S programming header (UART bootloader)
@@ -34,7 +35,7 @@ interfaces:
   - name: ESP-12S to NUC029 UART link
     transport: uart
     status: documented
-    confidence: medium
+    confidence: high
     notes: "UART0 on GPIO1 (TX) / GPIO3 (RX), 9600 baud 8N1. Symmetric frames 0xFE, total length
       (payload+12), 0x00, 0x4E ('N'), type, project, 16-bit command, 0x00, payload length, payload,
       CRC8 (reflected poly 0x8C, init 0), 0xEF. Valid NUC frames are acknowledged with the raw bytes
@@ -42,8 +43,8 @@ interfaces:
       Commands: 0x0100 delete, 0x0102 scan, 0x0104 restore defaults, 0x0200/0x0201 RF press/release
       (4-byte remote identifier, brand, speed, frequency, key value), 0x0360..0x0364
       add/learn/match/delete remote and key; reports: 0x2101 sending status, 0x2260 add, 0x2261 key
-      learning, 0x2262 match, 0x2360 scan info. Confidence is medium because the new firmware has
-      not yet been replayed against the NUC on hardware."
+      learning, 0x2262 match, 0x2360 scan info. Replayed on hardware with the local firmware: NUC
+      reports type 1 project 7, zero CRC errors, and match and key learning succeeded."
   - name: RF transceiver (Si4432 via NUC029)
     transport: rf
     status: partial
@@ -76,15 +77,29 @@ claims:
     since: 2026-12-19
     expires: 2027-01-18
     agent: opencode + rea
+verification:
+  - method: manual
+    by: zx97
+    date: "2026-12-20"
+    firmware: yet6956-local 1.0.0
+    notes: >-
+      Flashed the local ESP8266 firmware over the header (only 0x0..0x5CFFF written; stock 4 MB
+      backup kept). Device joins Wi-Fi, mDNS and HTTP UI answer, UDP 26258 scan/info replies are
+      valid. NUC029 link stays alive (type 1, project 7, no CRC errors). A physical CAME 433 MHz
+      remote was matched in about 1 s (custom/copy, frequency 43401 then 43390), a key was learned
+      (value 1), and the YET replayed CAME 24-bit frames that a Flipper Zero decoded at 433.92 MHz.
+      Flipper CLI transmissions (Princeton and CAME files) were not decoded by the NUC in this test.
 provenance:
   sources:
     - 4 MB SPI flash dump of the ESP-12S read over the programming header
     - Safemate Android application 2.4.9 (protocol and project-7 brand tables)
     - Offline protocol tests and PlatformIO build of the replacement ESP8266 firmware
+    - Hardware validation with a CAME 433 MHz remote and Flipper Zero
   ai_assisted: true
   tools:
     - esptool
     - jadx
     - REA
     - PlatformIO
-updated: 2026-12-19
+    - Flipper Zero
+updated: 2026-12-20
