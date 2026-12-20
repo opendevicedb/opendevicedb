@@ -856,3 +856,14 @@ The large Spatial Capture README sections already reviewed explicitly leave cont
 - [Macro-Video S300, November 29](https://github.com/opendevicedb/opendevicedb/issues/10#issuecomment-7259497201). An owner with the same board asks how the newer firmware was obtained and whether a hardware NVR shows both lenses over stock RTSP. Both questions need device-specific evidence.
 - [CloudCutter, December 4](https://github.com/tuya-cloudcutter/tuya-cloudcutter/discussions/931#discussioncomment-20137135). A reader expressed interest. No test or contribution reported.
 - [Meshtastic, November 17](https://github.com/meshtastic/firmware/discussions/12301#discussioncomment-19683351). A reader offered to explore model and hardware-revision coverage. No subsequent results in the thread at this check.
+
+## Public threads checked December 20, 2026
+
+Re-read every GitHub discussion, issue and pull request referenced in `log.json` (105 URLs, including ten organization-level discussions resolved to their host repositories) for comments, replies and reviews created after December 6.
+
+- No new third-party reply in any thread opened or answered by OpenDeviceDB. Our December 7 replies to PyMeasure, the S300 owner and the CloudCutter reader have no answer yet.
+- The Meshtastic reader who offered on November 17 to look at model and hardware-revision coverage has not posted results.
+- Two December comments in the [ATC_MiThermometer flashing discussion](https://github.com/pvvx/ATC_MiThermometer/discussions/791) are an unrelated user's troubleshooting and do not concern OpenDeviceDB.
+- Listing PRs and liquidctl PR 943: unchanged since November 4, no reviews.
+
+No contact was made in this pass.

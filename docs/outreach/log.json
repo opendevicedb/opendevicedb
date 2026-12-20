@@ -1756,7 +1756,7 @@
       "status": "open",
       "ci": "check-submission passed",
       "last_followup": "https://github.com/punkpeye/awesome-mcp-servers/pull/16737#issuecomment-6629859040",
-      "last_checked_at": "2026-11-16",
+      "last_checked_at": "2026-12-20",
       "review_state": "Open, unmerged, no submitted reviews returned. No repeat nudge."
     },
     {
@@ -1783,7 +1783,7 @@
       "validation": "Official canonical site HTTP 200; one entry in Search Engines, original README bytes preserved outside added line, git diff --check passed. No runtime change.",
       "checks": "No check runs reported at readback; no CI success claimed.",
       "next_action": "Await maintainer review; do not claim listing acceptance or adoption.",
-      "last_checked_at": "2026-11-16",
+      "last_checked_at": "2026-12-20",
       "review_state": "Open, unmerged, no submitted reviews returned. No repeat nudge."
     },
     {
@@ -1811,7 +1811,7 @@
       "checks": "Upstream workflow 41920034405 completed with action_required on exact head; jobs and check runs empty. No upstream CI success claimed.",
       "workflow_url": "https://github.com/fkie-cad/awesome-embedded-and-iot-security/actions/runs/41920034405",
       "next_action": "Await maintainer review and upstream workflow action; do not claim acceptance or merge.",
-      "last_checked_at": "2026-11-16",
+      "last_checked_at": "2026-12-20",
       "review_state": "Open, unmerged, no submitted reviews returned. No repeat nudge."
     }
   ],
@@ -2393,8 +2393,8 @@
   ],
   "manual_posting_guide": "manual-posting.md",
   "last_scoped_check": {
-    "date": "2026-12-16",
-    "scope": "Targeted check of the OpenRazer, phyphox and Open Source Imaging Initiative email threads. Three sends confirmed; November 24 replies in OpenRazer and Open Source Imaging Initiative. No current claim about other contacts or listings; last_verified_at retains its earlier broad scope."
+    "date": "2026-12-20",
+    "scope": "All 105 GitHub discussions, issues and pull requests referenced in this log re-read for activity after 2026-12-06: no new third-party reply in any OpenDeviceDB thread. Listing PRs and liquidctl PR 943 still open without reviews. Sony Alpha Rumors email: no reply observed. Other email threads not checked; last_verified_at retains its earlier broad scope. The previous scoped check (2026-12-16: OpenRazer, phyphox and Open Source Imaging Initiative email threads) is summarized in README.md."
   },
   "maintenance_actions": [
     {
