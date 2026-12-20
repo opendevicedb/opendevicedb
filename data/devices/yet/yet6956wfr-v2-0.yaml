@@ -36,6 +36,7 @@ interfaces:
     transport: uart
     status: documented
     confidence: high
+    spec: https://github.com/zx97/yet6956wfr
     notes: "UART0 on GPIO1 (TX) / GPIO3 (RX), 9600 baud 8N1. Symmetric frames 0xFE, total length
       (payload+12), 0x00, 0x4E ('N'), type, project, 16-bit command, 0x00, payload length, payload,
       CRC8 (reflected poly 0x8C, init 0), 0xEF. Valid NUC frames are acknowledged with the raw bytes
@@ -49,6 +50,7 @@ interfaces:
     transport: rf
     status: partial
     confidence: medium
+    spec: https://github.com/zx97/yet6956wfr
     notes: Si4432 (marking SI4432, quartz 30.000 MHz) is driven by the NUC029, not by the ESP8266. The
       app's project-7 brand table lists 41 remote families across 315 MHz (default 31500), 336 MHz,
       346.5 MHz, 365 MHz, 433.92 MHz (default 43392), 868.8 MHz (Motorline), including HS1527,
@@ -59,6 +61,7 @@ interfaces:
     transport: wifi
     status: documented
     confidence: medium
+    spec: https://github.com/zx97/yet6956wfr
     notes: "UDP 26258 device port (app requests from 26258, app monitor listens on 26259). Frame: 0xFE,
       pack_type, device type, project (7 for YET6956WFR V2.0), source MAC, destination MAC, 8
       reserved zero bytes, 16-bit command, 16-bit payload length, payload, sequence, CRC8 (reflected
@@ -69,6 +72,31 @@ interfaces:
       handled. The replacement firmware adds an HTTP JSON API and embedded web UI, SoftAP fallback
       (open YET6956-XXXX, 192.168.4.1 captive portal), button on GPIO5 and bi-colour LED on GPIO4,
       local LittleFS storage for up to 50 remotes, 200 keys and 32 NTP timers."
+projects:
+  - name: yet6956-local
+    url: https://github.com/zx97/yet6956wfr
+    kind: firmware
+    license: GPL-3.0
+    freedom:
+      nonfree:
+        - device-firmware
+      cloud: none
+      notes: The ESP8266 firmware runs fully locally; the NUC029 keeps its stock firmware for RF protocols.
+install:
+  - project: yet6956-local
+    method: serial
+    guide: https://github.com/zx97/yet6956wfr
+    difficulty: medium
+    tools:
+      - USB-serial adapter 3.3 V
+      - esptool
+      - jumper wire for GPIO0
+    opens_device: true
+    mains_powered: false
+    notes: >-
+      Header pads VCC, TXD, RXD, GND, GPIO0; tie GPIO0 to GND at power-up. Write only the firmware
+      image at 0x0 (379824 bytes); the full 4 MB stock flash is read before writing. Restoring that
+      stock read has not been tested. The NUC029 firmware is left untouched.
 claims:
   - who: manu
     contact: https://github.com/zx97
