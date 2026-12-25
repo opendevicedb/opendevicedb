@@ -1,0 +1,43 @@
+id: yet/yet6956wfr-v2-0
+vendor: YET
+model: YET6956WFR V2.0
+category: hub
+identifiers:
+  chips:
+    - ESP8266EX
+    - ESP-12S
+    - Si4432
+    - NUC029
+status: in-progress
+summary: >-
+  Wi-Fi-to-RF bridge labelled YET6956WFR V2.0. The board silkscreen carries
+  YET6956WFR_V2.0 together with the shared YET6955WFR_V2.0 marking, so the
+  separate PCB revision is not confirmed. The retail box specification side
+  lists a DC 5 V supply, 315/433/868 MHz remote bands, 2.4-2.48 GHz Wi-Fi and
+  CE/RoHS marks. The board carries an ESP-12S module (ESP8266EX, 4 MB flash),
+  a Nuvoton NUC029 Cortex-M0 (U7) and an Si4432 sub-GHz transceiver (U1) with
+  a 30.000 MHz crystal. The ESP-12S header pads are labelled VCC, TXD, RXD,
+  GND and GPIO0.
+claims:
+  - who: manu
+    contact: https://github.com/zx97
+    scope: "Hardware identification of the YET6956WFR V2.0 RF bridge"
+    since: 2026-12-19
+    expires: 2027-01-18
+    agent: opencode + rea
+verification:
+  - method: manual
+    by: zx97
+    date: "2026-12-20"
+    notes: >-
+      Opened and photographed one unit, read the board silkscreen and the retail
+      box markings, and mapped the main components. No device identifiers are
+      present in the published photos.
+provenance:
+  sources:
+    - Photos of the board silkscreen, components and retail box markings
+    - 4 MB SPI flash dump of the ESP-12S read through the programming header
+  ai_assisted: true
+  tools:
+    - esptool
+updated: "2026-12-20"
