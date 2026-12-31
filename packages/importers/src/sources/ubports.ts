@@ -35,15 +35,19 @@ export function prerequisites(config: any): string[] {
 
 export function fromDevice(d: UbuntuDevice, config?: { file: string; data: any; ref: string }, date = today()): DeviceRecord[] {
   const legacy = d.release === "xenial";
-  const usable = d.supported && d.stage > 0 && !legacy;
+  // The directory links old-only ports to /release/<name>, even when that
+  // release itself is marked supported. Do not equate that flag with current support.
+  const oldRelease = /\/release\/[^/]+\/?$/.test(d.path) && !legacy;
+  const usable = d.supported && d.stage > 0 && !legacy && !oldRelease;
+  const support = oldRelease ? "older release only" : d.supported ? "supported" : "unmaintained";
   const setup = config ? prerequisites(config.data) : [];
-  const detail = `Ubuntu Touch ${d.release}; ${d.port} port ${d.code}; development stage ${d.stage}/5. ${d.supported ? "Marked supported upstream" : "Unmaintained/unsupported upstream"}.${legacy ? " Xenial is an outdated release; this listing does not establish a maintained current image." : ""} Feature support is model- and release-specific. This is not an OpenDeviceDB hardware test. Original listing: ${d.name}.`;
+  const detail = `Ubuntu Touch ${d.release}; ${d.port} port ${d.code}; development stage ${d.stage}/5. ${oldRelease ? "Upstream links to an older release, not the current release" : d.supported ? "Marked supported upstream" : "Unmaintained/unsupported upstream"}.${legacy ? " Xenial is an outdated release; this listing does not establish a maintained current image." : ""} Feature support is model- and release-specific. This is not an OpenDeviceDB hardware test. Original listing: ${d.name}.`;
   return mobileNames(d.name, d.code).map(({ vendor, model }): DeviceRecord => ({
     id: makeId(vendor, model), vendor, model,
     category: d.type === "tablet" ? "tablet" : /pinebook/i.test(d.name) ? "laptop" : d.type === "phone" ? "phone" : "single-board",
     aliases: [d.name, d.code], status: usable ? "open-firmware" : "partial-protocol",
     summary: detail,
-    projects: [{ name: `Ubuntu Touch (${d.code}; ${d.release}; ${d.supported ? "supported" : "unmaintained"})`, url: SITE + d.path, kind: "firmware",
+    projects: [{ name: `Ubuntu Touch (${d.code}; ${d.release}; ${support})`, url: SITE + d.path, kind: "firmware",
       freedom: { ...(d.port.toLowerCase() === "halium" ? { nonfree: ["vendor-blobs"] as "vendor-blobs"[] } : {}),
         cloud: "none", notes: `${detail} ${d.port.toLowerCase() === "halium" ? "Halium uses Android vendor drivers and firmware; the modem and other components may remain proprietary." : "Native ports can still require proprietary peripheral firmware; this listing does not audit every component."}` },
     }, ...(config ? [{ name: `UBports Installer configuration (${d.code})`, url: `https://github.com/${REPO}/blob/${config.ref}/${config.file}`, kind: "tool" as const, license: "GPL-3.0" }] : [])],
