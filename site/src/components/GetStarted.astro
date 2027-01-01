@@ -16,7 +16,7 @@ const projectUrl = (name: string) =>
 const DIFFICULTY: Record<InstallRoute["difficulty"], string> = {
   easy: "No tools, the device stays closed",
   medium: "Needs a cable or the command line",
-  hard: "Opening, soldering or a programmer",
+  hard: "Advanced setup; follow the device-specific guide",
 };
 const RISK: Record<string, string> = { none: "None", low: "Low", medium: "Medium", high: "High" };
 const REVERSIBLE: Record<string, string> = { yes: "Yes", no: "No", partial: "Partly" };
@@ -30,7 +30,10 @@ const cards = routes.map((route) => {
   const firmwarePrecautions = !hostSoftware && !pairing;
   const setup = hostSoftware
     ? "Install the software on a compatible computer or phone, then follow the guide to connect this device."
-    : pairing ? "Use a compatible hub and follow the guide to pair this device." : DIFFICULTY[route.difficulty];
+    : pairing ? "Use a compatible hub and follow the guide to pair this device."
+    : route.difficulty === "hard" && route.opens_device ? "Opening, soldering or a programmer"
+    : route.difficulty === "hard" && route.method === "sd-card" && route.opens_device === false
+      ? "Advanced SD-card setup; the device stays closed" : DIFFICULTY[route.difficulty];
   return {
     route, s, setup, firmwarePrecautions, danger: isDangerousRoute(route),
     report: installReportUrl({ id: r.id, route }),

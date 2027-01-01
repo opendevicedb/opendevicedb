@@ -31,3 +31,40 @@ test("mixed routes show firmware precautions only on the firmware card", async (
   await expect(firmware.getByText("Before flashing")).toBeVisible();
   await expect(firmware.getByText(/void the warranty/i)).toBeVisible();
 });
+
+for (const model of ["pinephone", "pinephone-pro"]) {
+  test(`older Ubuntu Touch release remains listed without a current setup route: ${model}`, async ({ page, request }) => {
+    await page.goto(`/devices/pine64/${model}/`);
+    await expect(page.getByRole("link", { name: /Ubuntu Touch.*older release only/ })).toHaveAttribute("href", new RegExp(`/device/${model}/release/focal$`));
+    const setup = page.getByRole("region", { name: "Get started" });
+    await expect(setup.getByRole("heading", { name: /Install Ubuntu Touch/ })).toHaveCount(0);
+    await expect(setup.getByRole("heading", { name: /Nura\/postmarketOS/ })).toBeVisible();
+    const response = await request.get(`/api/devices/pine64/${model}.json`);
+    expect(response.ok()).toBe(true);
+    const record = await response.json();
+    expect(record.id).toBe(`pine64/${model}`);
+    expect(record.projects.some((p: { name: string }) => p.name.includes("older release only"))).toBe(true);
+    expect(record.install.some((r: { project: string }) => r.project === "Ubuntu Touch")).toBe(false);
+    expect(record.install.some((r: { project: string }) => r.project === "Nura/postmarketOS")).toBe(true);
+  });
+}
+
+test("current Ubuntu Touch installer is still listed without inferring physical opening", async ({ page }) => {
+  await page.goto("/devices/fairphone/5/");
+  const route = page.getByRole("region", { name: "Get started" }).locator("article").filter({ has: page.getByRole("heading", { name: "Install Ubuntu Touch" }) });
+  await expect(route.getByText("Advanced setup; follow the device-specific guide")).toBeVisible();
+  await expect(route.getByText("Opening, soldering or a programmer")).toHaveCount(0);
+  await expect(route.getByRole("link", { name: "Open the official installer" })).toBeVisible();
+});
+
+test("hard SD-card setup is not physical opening and retains firmware precautions", async ({ page }) => {
+  await page.goto("/devices/nikon/z8/");
+  const setup = page.getByRole("region", { name: "Get started" });
+  const firmware = setup.locator("article").filter({ hasText: /Install NikonFirmwarePatch from an SD card/ });
+  const host = setup.locator("article").filter({ hasText: /Use libgphoto2/ });
+  await expect(firmware.getByText("Advanced SD-card setup; the device stays closed")).toBeVisible();
+  await expect(firmware.getByText("Opening, soldering or a programmer")).toHaveCount(0);
+  await expect(firmware.getByText("Before flashing")).toBeVisible();
+  await expect(firmware.getByText(/void the warranty/i)).toBeVisible();
+  await expect(host.getByText(/Before flashing|void the warranty/i)).toHaveCount(0);
+});

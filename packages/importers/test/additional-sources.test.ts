@@ -116,6 +116,21 @@ test("UBports distinguishes missing/empty support flags and outdated releases", 
   assert.throws(() => parseDevices(html("").replace("CC-BY-SA-4.0", "other")), /licence/);
 });
 
+test("UBports old-release links do not claim current support despite the directory flag", () => {
+  const old = parseDevices(html('data-supported="1" data-installerAvailable').replace('Google Pixel 3a', 'PinePhone').replace('sargo', 'pinephone').replace('noble', 'focal').replace('/device/sargo', '/device/pinephone/release/focal').replace('Halium', 'Native'))[0];
+  const r = ubuntuDevice(old, undefined, date)[0];
+  assert.equal(r.id, "pine64/pinephone");
+  assert.equal(r.status, "partial-protocol");
+  assert.equal(r.install, undefined);
+  assert.match(r.projects![0].name, /older release only/);
+  assert.match(r.summary!, /older release, not the current release/);
+  assert.match(r.projects![0].url, /\/release\/focal$/);
+  assert.equal(finalize([r]).invalid, 0);
+  const control = ubuntuDevice(parseDevices(html('data-supported="1" data-installerAvailable="1"'))[0], undefined, date)[0];
+  assert.equal(control.status, "open-firmware");
+  assert.ok(control.install![0].installer);
+});
+
 test("UBports retains exact Android prerequisites without mixing other OS prompts", () => {
   const c = { unlock: ["downgrade", "support"], user_actions: { downgrade: { description: "Requires stock Android 9 build PQ3B.190801.002." }, support: { description: "Check the device forum." }, cutie_notice: { description: "Unrelated OS prompt." } } };
   assert.deepEqual(prerequisites(c), ["Requires stock Android 9 build PQ3B.190801.002.", "Check the device forum."]);
