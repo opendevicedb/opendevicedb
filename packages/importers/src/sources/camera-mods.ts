@@ -97,8 +97,10 @@ export const CAMERA_MODS: CameraMod[] = [
     project: "NikonFirmwarePatch", repo: "XinmiaoZhao/NikonFirmwarePatch", rev: "25fefa1e17f321ee285bea77b3c54427f9912e4b", license: "GPL-3.0", tier: "installable",
     does: "Z8 video extensions: 3:2 open-gate N-RAW, anamorphic desqueeze, log options, photo tools",
     cameras: [cam("Nikon", "Z 8", "C 3.11")],
-    route: { ...FLASH, difficulty: "hard", brick_risk: "high", reversible: "yes",
-      notes: "An offline tool builds a patched update from the official Z8 C 3.11 file (exact size and SHA-256 checked); C 3.12 is not supported and Nikon has withdrawn C 3.11, so updated bodies cannot use it. The Z8 accepts a downgrade or same-version reflash to recover. Experimental; brick reports exist for Z8 firmware work." },
+    // Nikon Z 8 index (checked 2027-01-02): https://downloadcenter.nikonimglib.com/en/products/616/Z_8.html
+    // The pinned project reports removal of the old landing page, not withdrawal of every firmware file.
+    route: { ...FLASH, difficulty: "hard", brick_risk: "high", reversible: "partial",
+      notes: "The pinned experimental tool accepts only original C 3.11 firmware; C 3.12 is not supported. Nikon's Z 8 Download Center lists C 3.12, and the old C 3.11 information page is no longer available. OpenDeviceDB has not verified availability of the older original firmware or recovery on a particular camera. Recovery is not guaranteed; a failed flash can leave the camera unusable." },
   },
   {
     project: "Nikon-Patch", repo: "https://simeonpilgrim.com/nikon-patch/nikon-patch.html", license: "none stated (free online tool; reverse-engineering notes at github.com/simeonpilgrim/nikon-firmware-tools)", tier: "installable",
