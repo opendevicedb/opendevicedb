@@ -57,7 +57,7 @@ test("current Ubuntu Touch installer is still listed without inferring physical 
   await expect(route.getByRole("link", { name: "Open the official installer" })).toBeVisible();
 });
 
-test("hard SD-card setup is not physical opening and retains firmware precautions", async ({ page }) => {
+test("hard SD-card setup is not physical opening and retains firmware precautions", async ({ page, request }) => {
   await page.goto("/devices/nikon/z8/");
   const setup = page.getByRole("region", { name: "Get started" });
   const firmware = setup.locator("article").filter({ hasText: /Install NikonFirmwarePatch from an SD card/ });
@@ -66,5 +66,16 @@ test("hard SD-card setup is not physical opening and retains firmware precaution
   await expect(firmware.getByText("Opening, soldering or a programmer")).toHaveCount(0);
   await expect(firmware.getByText("Before flashing")).toBeVisible();
   await expect(firmware.getByText(/void the warranty/i)).toBeVisible();
+  await expect(firmware.getByText("Partly", { exact: true })).toBeVisible();
+  await expect(firmware.getByText(/Recovery is not guaranteed/)).toBeVisible();
+  await expect(firmware.getByText(/C 3\.12 is not supported/)).toBeVisible();
+  await expect(firmware.getByText(/withdrawn C 3\.11|accepts a downgrade/)).toHaveCount(0);
+  await expect(host.getByText("Yes", { exact: true })).toBeVisible();
+  const response = await request.get("/api/devices/nikon/z8.json");
+  expect(response.ok()).toBe(true);
+  const record = await response.json();
+  const route = record.install.find((r: { project: string }) => r.project === "NikonFirmwarePatch");
+  expect(route).toMatchObject({ firmware_constraints: "Stock firmware C 3.11 exactly.", brick_risk: "high", reversible: "partial", opens_device: false });
+  expect(route.notes).toContain("Recovery is not guaranteed");
   await expect(host.getByText(/Before flashing|void the warranty/i)).toHaveCount(0);
 });

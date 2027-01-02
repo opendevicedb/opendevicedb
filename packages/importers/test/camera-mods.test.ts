@@ -69,3 +69,21 @@ test("camera-mods: the reviewed table is consistent and every record validates",
   const repos = CAMERA_MODS.map((m) => m.repo.toLowerCase()).join(" ");
   for (const banned of ["nikonunlock", "a6100-pp", "x2d"]) assert.ok(!repos.includes(banned), banned);
 });
+
+test("camera-mods: Nikon Z8 keeps the exact firmware constraint without promising recovery", () => {
+  const [record] = fromMods(CAMERA_MODS.filter(m => m.project === "NikonFirmwarePatch"), existingCameras([cam("nikon/z8", "Nikon", "Z8")]), D);
+  assert.equal(record.id, "nikon/z8");
+  assert.equal(record.install!.length, 1);
+  const route = record.install![0];
+  assert.equal(route.firmware_constraints, "Stock firmware C 3.11 exactly.");
+  assert.equal(route.method, "sd-card");
+  assert.equal(route.opens_device, false);
+  assert.equal(route.brick_risk, "high");
+  assert.equal(route.reversible, "partial");
+  assert.match(route.notes!, /C 3\.12 is not supported/);
+  assert.match(route.notes!, /old C 3\.11 information page is no longer available/);
+  assert.match(route.notes!, /has not verified availability of the older original firmware/);
+  assert.match(route.notes!, /Recovery is not guaranteed/);
+  assert.doesNotMatch(route.notes!, /withdrawn C 3\.11|accepts a downgrade/);
+  assert.deepEqual(validate(record), []);
+});
